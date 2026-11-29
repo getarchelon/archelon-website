@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import CopyCommand from "../components/CopyCommand.astro";
 import PixelLogo from "../components/PixelLogo.astro";
 import PixelShot from "../components/PixelShot.astro";
-import { REPO, ISO_REPO, RELEASES, USB_MAKER, INSTALL_CMD, THEMES } from "../site";
+import { REPO, ISO_REPO, USB_MAKER, INSTALL_CMD, THEMES, RELEASE, IMAGE, day } from "../site";
 import desktop from "../assets/shots/desktop.png";
 import windows from "../assets/shots/windows.png";
 import launcher from "../assets/shots/launcher.png";
@@ -58,6 +58,10 @@ const included = [
   ["--gaming", "Steam, gamemode and MangoHud, if you want them"],
 ];
 
+// Download: the newest USB image's release; the releases page until the first one exists.
+const imageHref = IMAGE?.url ?? `${ISO_REPO}/releases`;
+const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is on the releases page";
+
 const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks first", "Undo anything", "Pixel-perfect", "One colour, everything", "Hyprland", "Offline USB install"];
 ---
 
@@ -81,7 +85,7 @@ const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks fi
   <main>
     <section class="hero wrap">
       <div class="hero-copy">
-        <p class="tab"><b>File 47</b>Arch Linux · Hyprland · x86_64</p>
+        <p class="tab"><b>File 47</b><a class="ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> · Arch Linux · Hyprland · x86_64</p>
         <h1>The agentic<br /><span class="nowrap">Arch Linux<span class="cursor" aria-hidden="true"></span></span></h1>
         <p class="lede">
           Your AI assistants live one key away, know where everything on the system is, and change
@@ -225,18 +229,36 @@ const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks fi
             <li>Pick the disk, keyboard, time zone, user and password.</li>
           </ol>
           <div class="cta">
-            <a class="btn primary" href={RELEASES}><Fragment set:html={download} />Download<span class="arrow"><Fragment set:html={arrow} /></span></a>
+            <a class="btn primary" data-v="image-href" href={imageHref}><Fragment set:html={download} />Download<span class="arrow"><Fragment set:html={arrow} /></span></a>
             <a class="btn" href={ISO_REPO}>About the image</a>
           </div>
+          <p class="small release">
+            Archy47 <b data-v="version">{RELEASE.version}</b> · <span data-v="date">{day(RELEASE.date)}</span> ·{" "}
+            <a data-v="notes" href={RELEASE.url}>release notes</a><br />
+            <a data-v="image" href={imageHref}>{imageText}</a>
+          </p>
         </article>
         <article class="panel lock path">
           <p class="path-tag">Player 2 · already on Arch</p>
           <h3>On top of your install</h3>
-          <p>About three minutes on a fresh Arch system with a sudo user. Run it again any time to update; anything it replaces is backed up first.</p>
+          <p>About three minutes on a fresh Arch system with a sudo user. Anything it replaces is backed up first.</p>
           <CopyCommand command={INSTALL_CMD} />
           <p class="small">Or clone it and run <code>./install.sh --dry-run</code> to see every step first. Options: <code>--gaming</code>, <code>--no-ai</code>, <code>--profile NAME</code>.</p>
         </article>
       </div>
+    </section>
+
+    <section id="updates" class="section wrap">
+      <p class="tab"><b>07</b>Updates</p>
+      <h2>Fixes come to you.</h2>
+      <p class="lede">
+        <code>archy47-update</code>, or <b>Update</b> in the launcher, pulls the newest Archy47, runs{" "}
+        <code>pacman -Syu</code>, and applies small numbered fixes to your install, keeping your own
+        edits. Each runs once; <code>--dry-run</code> shows what would change.
+      </p>
+      <pre class="panel term"><span class="p">$</span> archy47-update --dry-run  <span class="c"># what would change</span>
+<span class="p">$</span> archy47-update            <span class="c"># Archy47, packages, fixes</span><span class="cursor" aria-hidden="true"></span></pre>
+      <p class="note">Releases are numbered (<a data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> now); every one gets a USB image within the hour. <a href={`${REPO}/releases`}>All releases</a></p>
     </section>
   </main>
 
@@ -244,11 +266,12 @@ const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks fi
     <div class="foot-brand">
       <PixelLogo size={22} interactive={false} />
       <span>Archy47</span>
-      <span class="faint">MIT licensed<span class="egg"> · psst: type 47</span></span>
+      <span class="faint"><a class="ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> · MIT licensed<span class="egg"> · psst: type 47</span></span>
     </div>
     <nav aria-label="Links">
       <a href={REPO}>Source</a>
       <a href={ISO_REPO}>USB image</a>
+      <a href={`${REPO}/releases`}>Releases</a>
       <a href={`${REPO}/issues`}>Issues</a>
     </nav>
     <p class="faint small">
@@ -260,6 +283,30 @@ const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks fi
 </Base>
 
 <script>
+  // The version on the page is the one at build time; check GitHub for a newer release or
+  // USB image, so the page never lags a release.
+  type Rel = { tag_name: string; published_at: string; html_url: string };
+  const get = (repo: string): Promise<Rel | null> =>
+    fetch(`https://api.github.com/repos/archylab/${repo}/releases/latest`)
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null);
+  const set = (k: string, f: (el: HTMLElement) => void) =>
+    document.querySelectorAll<HTMLElement>(`[data-v="${k}"]`).forEach(f);
+  Promise.all([get("archy47"), get("archy47-iso")]).then(([rel, img]) => {
+    if (rel) {
+      const v = rel.tag_name.replace(/^v/, "");
+      set("tag", (el) => { el.textContent = `v${v}`; (el as HTMLAnchorElement).href = rel.html_url; });
+      set("version", (el) => (el.textContent = v));
+      set("notes", (el) => ((el as HTMLAnchorElement).href = rel.html_url));
+      set("date", (el) => (el.textContent = new Date(rel.published_at).toLocaleDateString("en-GB",
+        { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })));
+    }
+    if (img) {
+      set("image-href", (el) => ((el as HTMLAnchorElement).href = img.html_url));
+      set("image", (el) => { el.textContent = `USB image ${img.tag_name}`; (el as HTMLAnchorElement).href = img.html_url; });
+    }
+  });
+
   // Accent picker: sets --accent for the page and remembers it, like archy47-theme.
   const root = document.documentElement;
   const swatches = [...document.querySelectorAll<HTMLButtonElement>(".swatch")];
@@ -294,6 +341,10 @@ const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks fi
 </script>
 
 <style>
+  .tab .ver, .foot .ver { color: inherit; text-decoration: none; }
+  .tab .ver:hover, .foot .ver:hover { color: var(--accent); }
+  .release { margin-top: 14px; color: var(--muted); line-height: 1.6; }
+  .release b { color: var(--text); font-weight: 400; }
   .top { display: flex; align-items: center; gap: 28px; height: 76px; }
   .brand { display: flex; align-items: center; gap: 12px; font: 400 26px/1 var(--display); text-decoration: none; }
   .top nav { display: flex; gap: 26px; margin-left: auto; font: 400 18px/1 var(--display); }
