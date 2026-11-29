@@ -1,0 +1,92 @@
+---
+// Pixel trail: the pointer leaves accent-coloured squares on an 8px grid that fade out in
+// steps. `pixel-burst` events ({x, y, n}) throw a handful of squares out from a point.
+// Off for touch screens and reduced motion; never blocks clicks (pointer-events: none).
+---
+
+<canvas id="pixel-trail" aria-hidden="true"></canvas>
+
+<style>
+  #pixel-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 60; }
+</style>
+
+<script>
+  const canvas = document.getElementById("pixel-trail") as HTMLCanvasElement;
+  const ctx = canvas.getContext("2d")!;
+  const G = 8; // grid
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+
+  type P = { x: number; y: number; vx: number; vy: number; life: number; max: number };
+  const ps: P[] = [];
+  let color = "#ffb3b6";
+  let running = false;
+  let dpr = 1;
+
+  const readColor = () => {
+    color = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || color;
+  };
+  const resize = () => {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.imageSmoothingEnabled = false;
+  };
+
+  const add = (x: number, y: number, vx = 0, vy = 0, max = 22) => {
+    if (ps.length > 400) ps.shift();
+    ps.push({ x, y, vx, vy, life: max, max });
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  };
+
+  const tick = () => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = ps.length - 1; i >= 0; i--) {
+      const p = ps[i];
+      p.x += p.vx; p.y += p.vy; p.vy += p.vx || p.vy ? 0.25 : 0; p.vx *= 0.96;
+      p.life--;
+      if (p.life <= 0) { ps.splice(i, 1); continue; }
+      // Fade in 4 hard steps, like an old palette.
+      const a = Math.ceil((p.life / p.max) * 4) / 4;
+      const s = a > 0.5 ? G : G / 2;
+      ctx.globalAlpha = a;
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(p.x / G) * G + (G - s) / 2, Math.round(p.y / G) * G + (G - s) / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+    if (ps.length) requestAnimationFrame(tick);
+    else running = false;
+  };
+
+  if (!calm) {
+    resize();
+    readColor();
+    addEventListener("resize", resize);
+    addEventListener("accent-change", readColor);
+
+    if (fine) {
+      let lx = -1, ly = -1;
+      addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        const gx = Math.round(e.clientX / G), gy = Math.round(e.clientY / G);
+        if (gx === lx && gy === ly) return;
+        // Fill the gap from the last cell so fast moves still draw a line of pixels.
+        const steps = lx < 0 ? 1 : Math.min(6, Math.max(Math.abs(gx - lx), Math.abs(gy - ly)));
+        for (let i = 1; i <= steps; i++) {
+          const t = i / steps;
+          add((lx < 0 ? gx : lx + (gx - lx) * t) * G, (ly < 0 ? gy : ly + (gy - ly) * t) * G);
+        }
+        lx = gx; ly = gy;
+      }, { passive: true });
+    }
+
+    addEventListener("pixel-burst", (e) => {
+      const { x, y, n = 24 } = (e as CustomEvent).detail || {};
+      for (let i = 0; i < n; i++) {
+        const ang = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 5;
+        add(x, y, Math.cos(ang) * sp, Math.sin(ang) * sp - 3, 34 + Math.random() * 18);
+      }
+    });
+  }
+</script>

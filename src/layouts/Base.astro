@@ -1,0 +1,43 @@
+---
+import "../styles/global.css";
+import PixelTrail from "../components/PixelTrail.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Archy47: the agentic Arch Linux",
+  description = "Arch Linux built around AI agents. Your assistants live one key away, know where everything is, and change the system for you, with every root change behind a password prompt you approve.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0d0909" />
+    <link rel="preload" href="/fonts/pixel-display.woff" as="font" type="font/woff" crossorigin />
+    <link rel="preload" href="/fonts/pixel-body.woff" as="font" type="font/woff" crossorigin />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The accent picked in the Themes section, applied before first paint -->
+    <script is:inline>
+      try {
+        const a = localStorage.getItem("archy47-accent-v2");
+        if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty("--accent", a);
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <slot />
+    <PixelTrail />
+  </body>
+</html>

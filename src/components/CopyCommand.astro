@@ -1,0 +1,46 @@
+---
+interface Props { command: string; label?: string }
+const { command, label } = Astro.props;
+---
+
+<div class="copy">
+  {label && <p class="copy-label">{label}</p>}
+  <div class="copy-box">
+    <span class="copy-p" aria-hidden="true">$</span>
+    <code>{command}</code>
+    <button type="button" data-copy={command} aria-label="Copy command">Copy</button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".copy-box button").forEach((b) =>
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copy ?? "");
+        b.textContent = "Copied";
+      } catch {
+        b.textContent = "Select it";
+      }
+      setTimeout(() => (b.textContent = "Copy"), 1600);
+    }),
+  );
+</script>
+
+<style>
+  .copy-label { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .copy-box {
+    display: flex; align-items: center; gap: 12px;
+    padding: 6px 6px 6px 16px;
+    background: var(--panel); border: 2px solid var(--line); border-radius: var(--radius);
+    font-size: 14px;
+  }
+  .copy-p { color: var(--accent); font-family: var(--body); }
+  code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding: 6px 0; }
+  button {
+    flex: none; padding: 8px 14px;
+    background: var(--panel-2); color: var(--text);
+    border: 2px solid var(--line); border-radius: var(--radius);
+    font: 400 16px/1 var(--display); cursor: pointer; transition: border-color 0.15s;
+  }
+  button:hover { border-color: var(--accent); }
+</style>

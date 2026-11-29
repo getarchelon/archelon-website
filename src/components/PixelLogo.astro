@@ -1,0 +1,75 @@
+---
+// The Archy47 pixel logo, one <rect> per pixel (from branding/logo/logo.svg). Hover and the
+// pixels scatter and snap back; click and they burst. Each pixel gets a fixed scatter
+// direction and delay (seeded, so every build is the same).
+import raw from "../assets/logo.svg?raw";
+
+interface Props { size?: number; class?: string; interactive?: boolean }
+const { size = 220, class: cls = "", interactive = true } = Astro.props;
+
+type Px = { x: number; y: number; w: number; h: number; accent: boolean };
+const pixels: Px[] = [];
+for (const m of raw.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"\/>/g)) {
+  const [, x, y, w, h, fill] = m;
+  // Split wide runs into single pixels so each one can fly on its own.
+  for (let i = 0; i < +w; i++) pixels.push({ x: +x + i, y: +y, w: 1, h: +h, accent: fill === "#d2142c" });
+}
+
+let seed = 47;
+const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const cx = 10.5, cy = 10;
+const items = pixels.map((p) => {
+  const ang = Math.atan2(p.y - cy, p.x - cx) + (rand() - 0.5) * 1.2;
+  const dist = 3 + rand() * 7;
+  return { ...p, dx: Math.round(Math.cos(ang) * dist), dy: Math.round(Math.sin(ang) * dist), d: Math.floor(rand() * 4) * 30 };
+});
+---
+
+<svg
+  class:list={["pixel-logo", cls, { interactive }]}
+  viewBox="-6 -6 33 32"
+  width={size}
+  height={Math.round(size * 32 / 33)}
+  shape-rendering="crispEdges"
+  role="img"
+  aria-label="Archy47 logo"
+>
+  {items.map((p) => (
+    <rect
+      x={p.x} y={p.y} width={p.w} height={p.h}
+      class={p.accent ? "a" : "w"}
+      style={`--dx:${p.dx};--dy:${p.dy};--d:${p.d}ms`}
+    />
+  ))}
+</svg>
+
+<style>
+  .pixel-logo { display: block; overflow: visible; }
+  .pixel-logo rect.w { fill: #f0dede; }
+  .pixel-logo rect.a { fill: var(--accent); }
+  .pixel-logo rect {
+    transform-box: fill-box;
+    transition: transform 0.28s steps(4) var(--d);
+  }
+  .pixel-logo.interactive { cursor: pointer; }
+  .pixel-logo.interactive:hover rect {
+    transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px));
+  }
+  .pixel-logo.burst rect {
+    animation: burst 0.7s steps(7) var(--d);
+  }
+  @keyframes burst {
+    40% { transform: translate(calc(var(--dx) * 2.4px), calc(var(--dy) * 2.4px)); opacity: 0.4; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<SVGElement>(".pixel-logo.interactive").forEach((el) =>
+    el.addEventListener("click", (e) => {
+      el.classList.remove("burst");
+      void el.getBoundingClientRect();
+      el.classList.add("burst");
+      window.dispatchEvent(new CustomEvent("pixel-burst", { detail: { x: (e as MouseEvent).clientX, y: (e as MouseEvent).clientY, n: 40 } }));
+    }),
+  );
+</script>

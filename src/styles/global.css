@@ -1,0 +1,185 @@
+/* Archy47, as the desktop looks today (archy47-style pixel + the mono-signature wallpaper):
+   warm near-black, a rose accent, IBM 3270 and Terminus pixel fonts, 12px corners, and the
+   white pixel "A" over vertical barcode stripes. Everything follows one accent (--accent),
+   like archy47-theme. Fonts: public/fonts (licences in LICENSES.txt). */
+@font-face {
+  font-family: "Pixel Display";
+  src: url("/fonts/pixel-display.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixel Body";
+  src: url("/fonts/pixel-body.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pixel Body";
+  src: url("/fonts/pixel-body-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --accent: #ffb3b6;
+  --accent-deep: color-mix(in srgb, var(--accent) 38%, #1a1111);
+  --gold: #e6c08d;
+  --bg: #0d0909;
+  --panel: #171010;
+  --panel-2: #241a1b;
+  --line: #3a2c2d;
+  --text: #f0dede;
+  --muted: #cdb7b8;
+  --faint: #8f7b7c;
+  --radius: 12px;
+  --px: 4px; /* one "pixel" of the pixel-art details */
+  --display: "Pixel Display", ui-monospace, monospace;
+  --body: "Pixel Body", ui-monospace, monospace;
+  --wide: 1180px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 19px/1.55 var(--body);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+figure { margin: 0; }
+a { color: inherit; }
+::selection { background: var(--accent); color: var(--bg); }
+:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
+
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: 0; }
+p { margin: 0; }
+code, kbd { font-family: var(--body); }
+
+.wrap { width: min(100% - 48px, var(--wide)); margin-inline: auto; }
+
+/* The accent hairline on the top edge, drawn in pixels */
+.edge {
+  height: var(--px);
+  background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 16px);
+}
+
+/* Blinking block cursor */
+.cursor { display: inline-block; width: 0.55em; height: 0.82em; margin-left: 0.08em; background: var(--accent); vertical-align: -0.04em; animation: blink 1.06s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+kbd {
+  display: inline-block;
+  padding: 0 8px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  font-size: 0.85em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* Buttons: chunky, lift on hover with a hard pixel shadow, press down on click */
+.btn {
+  --shadow: var(--accent-deep);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--text);
+  font: 400 19px/1 var(--display);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 var(--shadow);
+  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), border-color 0.12s steps(2);
+}
+.btn:hover { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--shadow); border-color: var(--accent); }
+.btn:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--shadow); transition-duration: 0.04s; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); --shadow: var(--text); }
+.btn svg { width: 18px; height: 18px; flex: none; shape-rendering: crispEdges; }
+/* A pixel arrow slides in on hover */
+.btn .arrow { width: 0; overflow: hidden; transition: width 0.12s steps(3); }
+.btn:hover .arrow { width: 14px; }
+
+/* Section heads: a file tab with a number */
+.section { padding: 120px 0 0; }
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+  font: 400 16px/1 var(--display);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tab b { padding: 4px 8px 3px; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 400; }
+.tab::after {
+  content: "";
+  flex: 1;
+  height: var(--px);
+  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px);
+}
+.section h2 { font-size: clamp(36px, 5.2vw, 60px); max-width: 20ch; text-wrap: balance; }
+.lede { margin-top: 18px; max-width: 60ch; color: var(--muted); font-size: 20px; }
+
+/* Panels, with pixel corner brackets that snap in on hover (a target lock) */
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+}
+.lock::after {
+  --b: var(--accent);
+  --l: 18px; /* bracket arm */
+  --t: var(--px);
+  content: "";
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(var(--b) 0 0) top left / var(--l) var(--t),
+    linear-gradient(var(--b) 0 0) top left / var(--t) var(--l),
+    linear-gradient(var(--b) 0 0) top right / var(--l) var(--t),
+    linear-gradient(var(--b) 0 0) top right / var(--t) var(--l),
+    linear-gradient(var(--b) 0 0) bottom left / var(--l) var(--t),
+    linear-gradient(var(--b) 0 0) bottom left / var(--t) var(--l),
+    linear-gradient(var(--b) 0 0) bottom right / var(--l) var(--t),
+    linear-gradient(var(--b) 0 0) bottom right / var(--t) var(--l);
+  background-repeat: no-repeat;
+  transition: inset 0.18s steps(3), opacity 0.18s steps(3);
+}
+.lock:hover::after { inset: -8px; opacity: 1; }
+
+.shot {
+  position: relative;
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--panel);
+}
+.shot img { width: 100%; }
+figcaption {
+  padding: 12px 16px;
+  border-top: 2px solid var(--line);
+  font: 400 16px/1.4 var(--body);
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

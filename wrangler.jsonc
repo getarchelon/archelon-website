@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static assets only: no Worker code. `npm run deploy` builds the site and uploads dist/.
+  "name": "archy47-website",
+  "compatibility_date": "2026-11-29",
+  // archy47.com and www, as Workers custom domains (Cloudflare makes the DNS records and certificates)
+  "routes": [
+    { "pattern": "archy47.com", "custom_domain": true },
+    { "pattern": "www.archy47.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

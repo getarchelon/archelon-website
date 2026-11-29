@@ -1,0 +1,432 @@
+---
+import Base from "../layouts/Base.astro";
+import CopyCommand from "../components/CopyCommand.astro";
+import PixelLogo from "../components/PixelLogo.astro";
+import PixelShot from "../components/PixelShot.astro";
+import { REPO, ISO_REPO, RELEASES, USB_MAKER, INSTALL_CMD, THEMES } from "../site";
+import desktop from "../assets/shots/desktop.png";
+import windows from "../assets/shots/windows.png";
+import launcher from "../assets/shots/launcher.png";
+import widgets from "../assets/shots/widgets.png";
+import themes from "../assets/shots/themes.png";
+
+// Pixel-art icons, drawn on an 8x8 grid.
+const github = `<svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-1v-2h-2v2h-1v-1h-1v-1h-1v-4h1v-1h1zM2 2v2h1v-1h2v1h1v-2z"/></svg>`;
+const download = `<svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M3 0h2v3h2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2zM0 7h8v1h-8z"/></svg>`;
+const arrow = `<svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M2 1h1v1h1v1h1v2h-1v1h-1v1h-1z"/></svg>`;
+
+const agents = [
+  {
+    keys: ["Super", "A"],
+    title: "The agent surface",
+    body: "Claude Code, Codex, Grok or Antigravity, one key away, tiled side by side over a dimmed desktop. Super + Shift + + adds another; swipe three fingers to move between them.",
+  },
+  {
+    keys: ["3 fingers", "↑↓"],
+    title: "Spaces",
+    body: "Group agents into spaces from the sidebar, one per project, each with its own agents. Switching is instant, and closing a space closes its agents with it.",
+  },
+  {
+    keys: ["Super", "Shift", "A"],
+    title: "archpilot",
+    body: "A chat window for changing your setup. “Make the gaps smaller.” “Install VS Code and theme it to match.” It does it, checks it works, and shows what changed.",
+  },
+  {
+    keys: ["archpilot undo"],
+    title: "Undo anything",
+    body: "Every turn snapshots your dotfiles, /etc and the package list. Roll back in one click, or from any terminal if the desktop breaks. Sandbox mode keeps agents to your home folder.",
+  },
+];
+
+const keys = [
+  { k: ["Super", "Space"], d: "Launcher: apps, files, settings, maths" },
+  { k: ["Super", "↑↓"], d: "Step through workspaces, desktop at the far end" },
+  { k: ["Super", "D"], d: "Show the desktop, and back" },
+  { k: ["Super", "Tab"], d: "Every workspace at once" },
+  { k: ["Print"], d: "Screenshot an area" },
+  { k: ["Ctrl", "Print"], d: "Record an area; again to stop" },
+];
+
+const included = [
+  ["Hyprland + Archy47 Shell", "Tiling, the bar, launcher, notifications, lock screen, desktop widgets"],
+  ["Ghostty", "The terminal, themed to match"],
+  ["Google Chrome", "The default browser (Firefox where Chrome can't go)"],
+  ["Files + Email", "A fast file manager with thumbnails, and Geary"],
+  ["Capture", "Screenshots and screen recording, straight to the clipboard"],
+  ["Essentials", "PipeWire, Bluetooth, NetworkManager, power profiles, zram, GitHub CLI"],
+  ["--gaming", "Steam, gamemode and MangoHud, if you want them"],
+];
+
+const ticker = ["Super+A: agents", "Arch underneath", "Every root change asks first", "Undo anything", "Pixel-perfect", "One colour, everything", "Hyprland", "Offline USB install"];
+---
+
+<Base>
+  <div class="edge"></div>
+
+  <header class="top wrap">
+    <a class="brand" href="/" aria-label="Archy47 home">
+      <PixelLogo size={30} interactive={false} />
+      <span>Archy47</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#agents">Agents</a>
+      <a href="#desktop">Desktop</a>
+      <a href="#themes">Themes</a>
+      <a href="#install">Install</a>
+    </nav>
+    <a class="btn small" href={REPO}><Fragment set:html={github} />GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="tab"><b>File 47</b>Arch Linux · Hyprland · x86_64</p>
+        <h1>The agentic<br /><span class="nowrap">Arch Linux<span class="cursor" aria-hidden="true"></span></span></h1>
+        <p class="lede">
+          Your AI assistants live one key away, know where everything on the system is, and change
+          it for you, with every root change behind a password prompt you approve.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#install"><Fragment set:html={download} />Get Archy47<span class="arrow"><Fragment set:html={arrow} /></span></a>
+          <a class="btn" href={REPO}><Fragment set:html={github} />Source<span class="arrow"><Fragment set:html={arrow} /></span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stripes" aria-hidden="true"></div>
+        <PixelLogo size={260} class="hero-logo" />
+        <p class="hint" aria-hidden="true">hover me · click me</p>
+      </div>
+      <div class="hero-cmd">
+        <CopyCommand command={INSTALL_CMD} label="Already on Arch? One command:" />
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        {[0, 1].map(() => ticker.map((t) => <span>{t}<i>■</i></span>))}
+      </div>
+    </div>
+
+    <section class="wrap shot-hero">
+      <PixelShot src={desktop} alt="The Archy47 desktop: the bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" caption="archy47 · the desktop" widths={[640, 1100, 1920]} sizes="(max-width: 1180px) 100vw, 1180px" eager />
+    </section>
+
+    <section id="agents" class="section wrap">
+      <p class="tab"><b>01</b>Agents</p>
+      <h2>Built around the assistants you already use.</h2>
+      <p class="lede">
+        Sign in with your own accounts. Claude Code and Codex get Archy47's guide to the system, so
+        they know where every setting lives and how to check their work.
+      </p>
+      <div class="cards">
+        {agents.map((a, i) => (
+          <article class="panel lock card">
+            <p class="card-top"><span class="keys">{a.keys.map((k) => <kbd>{k}</kbd>)}</span><span class="num">0{i + 1}</span></p>
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="desktop" class="section wrap">
+      <p class="tab"><b>02</b>Desktop</p>
+      <h2>Pixel-sharp. Quick. Out of your way.</h2>
+      <p class="lede">
+        Pixel fonts, rounded corners, one accent colour and no clutter. Windows tile themselves, and
+        the pointer stays exactly where you leave it.
+      </p>
+      <div class="gallery">
+        <PixelShot src={windows} alt="Two Ghostty terminals tiled by Hyprland, running fastfetch and btop" caption="hyprland tiling · ghostty" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 760px" />
+        <PixelShot src={widgets} alt="Desktop widgets: clock, weather, calendar and agent limits" caption="widgets" widths={[360]} class="tall" />
+        <PixelShot src={launcher} alt="The launcher open over the desktop" caption="launcher · super + space" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 760px" />
+        <div class="panel lock keylist">
+          <p class="keylist-head">Controls</p>
+          <dl>
+            {keys.map((x) => (
+              <div>
+                <dt>{x.k.map((k) => <kbd>{k}</kbd>)}</dt>
+                <dd>{x.d}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+      <p class="note">
+        Want a different feel?{" "}<code>archy47-style elegant</code>, <code>agent</code> or <code>default</code> changes the whole look in one go.
+      </p>
+    </section>
+
+    <section id="themes" class="section wrap">
+      <p class="tab"><b>03</b>Themes</p>
+      <h2>One colour recolours everything.</h2>
+      <p class="lede">
+        Bar, launcher, borders, GTK and Qt apps, the terminal, your editors: all one accent. Pick one
+        and this page follows, just like the desktop does.
+      </p>
+      <div class="swatches" role="radiogroup" aria-label="Accent colour">
+        {THEMES.map((t, i) => (
+          <button class="swatch" role="radio" aria-checked={i === 0 ? "true" : "false"} data-hex={t.hex} style={`--c:${t.hex}`}>
+            <span></span>{t.name}
+          </button>
+        ))}
+      </div>
+      <pre class="panel term"><span class="p">$</span> archy47-theme ocean       <span class="c"># or any preset</span>
+<span class="p">$</span> archy47-theme '#3b82f6'   <span class="c"># any colour</span>
+<span class="p">$</span> archy47-theme wallpaper   <span class="c"># colours from your wallpaper</span><span class="cursor" aria-hidden="true"></span></pre>
+      <PixelShot src={themes} alt="The same desktop in four themes: crimson, ember, violet and ocean" caption="40 wallpapers · each one is a theme" widths={[640, 1100, 1936]} sizes="(max-width: 1180px) 100vw, 1180px" />
+    </section>
+
+    <section class="section wrap">
+      <p class="tab"><b>04</b>Inventory</p>
+      <h2>Then it's just Arch.</h2>
+      <p class="lede">Official packages, <code>pacman -Syu</code>, no extra applets: the shell already does Wi-Fi, Bluetooth, audio and notifications.</p>
+      <ul class="included">
+        {included.map(([t, d]) => (
+          <li><b>{t}</b><span>{d}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="hardware" class="section wrap">
+      <p class="tab"><b>05</b>Hardware</p>
+      <h2>Any x86_64 PC. Laptops get their drivers.</h2>
+      <p class="lede">
+        The installer reads the model from the firmware and picks a profile. Everything else gets the
+        generic one, with the right drivers for Intel, AMD and NVIDIA graphics.
+      </p>
+      <div class="hw">
+        <div class="panel lock hw-row">
+          <code>generic</code>
+          <span>Any PC or laptop</span>
+          <em>Intel · AMD · NVIDIA</em>
+        </div>
+        <div class="panel lock hw-row">
+          <code>predator-triton-500se</code>
+          <span>Predator Triton 500 SE</span>
+          <em class="ok">Tested: fans, thermals, Turbo key, hybrid GPU</em>
+        </div>
+      </div>
+      <p class="note">Adding a laptop is one folder in <code>hardware/</code>. <a href={`${REPO}#hardware`}>How to add one</a></p>
+    </section>
+
+    <section id="install" class="section wrap">
+      <p class="tab"><b>06</b>Install</p>
+      <h2>Press start.</h2>
+      <div class="paths">
+        <article class="panel lock path">
+          <p class="path-tag">Player 1 · recommended</p>
+          <h3>From a USB stick</h3>
+          <p>No internet needed: every package is on the stick, so it installs at the speed of the disk.</p>
+          <ol>
+            <li>Get <a href={USB_MAKER}>Archy47 USB Maker</a> for Windows, macOS or Linux. It downloads, checks and writes the stick.</li>
+            <li>Start the computer from the stick (UEFI; Secure Boot off with an NVIDIA GPU).</li>
+            <li>Pick the disk, keyboard, time zone, user and password.</li>
+          </ol>
+          <div class="cta">
+            <a class="btn primary" href={RELEASES}><Fragment set:html={download} />Download<span class="arrow"><Fragment set:html={arrow} /></span></a>
+            <a class="btn" href={ISO_REPO}>About the image</a>
+          </div>
+        </article>
+        <article class="panel lock path">
+          <p class="path-tag">Player 2 · already on Arch</p>
+          <h3>On top of your install</h3>
+          <p>About three minutes on a fresh Arch system with a sudo user. Run it again any time to update; anything it replaces is backed up first.</p>
+          <CopyCommand command={INSTALL_CMD} />
+          <p class="small">Or clone it and run <code>./install.sh --dry-run</code> to see every step first. Options: <code>--gaming</code>, <code>--no-ai</code>, <code>--profile NAME</code>.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <div class="foot-brand">
+      <PixelLogo size={22} interactive={false} />
+      <span>Archy47</span>
+      <span class="faint">MIT licensed · psst: type 47</span>
+    </div>
+    <nav aria-label="Links">
+      <a href={REPO}>Source</a>
+      <a href={ISO_REPO}>USB image</a>
+      <a href={`${REPO}/issues`}>Issues</a>
+    </nav>
+    <p class="faint small">
+      Archy47 builds on Arch Linux, Hyprland and DankMaterialShell, which are separate projects. It isn't
+      affiliated with any laptop maker, or with or endorsed by IO Interactive or the Hitman series.
+      Pixel fonts: IBM 3270 and Terminus (<a href="/fonts/LICENSES.txt">licences</a>).
+    </p>
+  </footer>
+</Base>
+
+<script>
+  // Accent picker: sets --accent for the page and remembers it, like archy47-theme.
+  const root = document.documentElement;
+  const swatches = [...document.querySelectorAll<HTMLButtonElement>(".swatch")];
+  const mark = (hex: string) =>
+    swatches.forEach((s) => s.setAttribute("aria-checked", String(s.dataset.hex?.toLowerCase() === hex.toLowerCase())));
+  let saved: string | null = null;
+  try { saved = localStorage.getItem("archy47-accent-v2"); } catch {}
+  if (saved) mark(saved);
+  swatches.forEach((s) =>
+    s.addEventListener("click", (e) => {
+      const hex = s.dataset.hex!;
+      root.style.setProperty("--accent", hex);
+      mark(hex);
+      try { localStorage.setItem("archy47-accent-v2", hex); } catch {}
+      dispatchEvent(new Event("accent-change"));
+      dispatchEvent(new CustomEvent("pixel-burst", { detail: { x: e.clientX, y: e.clientY, n: 28 } }));
+    }),
+  );
+
+  // Easter egg: type 47 and the page throws pixels.
+  let typed = "";
+  addEventListener("keydown", (e) => {
+    if ((e.target as HTMLElement)?.closest("input, textarea")) return;
+    typed = (typed + e.key).slice(-2);
+    if (typed !== "47") return;
+    for (let i = 0; i < 9; i++)
+      setTimeout(() => dispatchEvent(new CustomEvent("pixel-burst", {
+        detail: { x: Math.random() * innerWidth, y: innerHeight * (0.2 + Math.random() * 0.5), n: 30 },
+      })), i * 110);
+    document.querySelectorAll(".hero-logo").forEach((l) => { l.classList.remove("burst"); void (l as SVGElement).getBoundingClientRect(); l.classList.add("burst"); });
+  });
+</script>
+
+<style>
+  .top { display: flex; align-items: center; gap: 28px; height: 76px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 400 26px/1 var(--display); text-decoration: none; }
+  .top nav { display: flex; gap: 26px; margin-left: auto; font: 400 18px/1 var(--display); }
+  .top nav a { color: var(--muted); text-decoration: none; }
+  .top nav a:hover { color: var(--accent); }
+  .top nav a:hover::before { content: "▶ "; font-size: 0.7em; vertical-align: 0.15em; }
+  .btn.small { padding: 9px 14px; font-size: 17px; }
+  @media (max-width: 760px) { .top nav { display: none; } .btn.small { margin-left: auto; } }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas: "copy art" "cmd art";
+    gap: 0 48px;
+    padding-top: 56px;
+    align-items: center;
+  }
+  .hero-copy { grid-area: copy; }
+  .hero-art { grid-area: art; }
+  .hero-cmd { grid-area: cmd; margin-top: 30px; }
+  .hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 0.95; }
+  .nowrap { white-space: nowrap; }
+  .hero .lede { font-size: 21px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; grid-template-areas: "copy" "art" "cmd"; }
+    .hero-art { margin-top: 40px; }
+  }
+
+  /* The wallpaper, recreated: vertical barcode stripes behind the pixel logo */
+  .hero-art {
+    position: relative;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--line);
+    border-radius: var(--radius);
+    background: #0a0808;
+    overflow: hidden;
+  }
+  .stripes {
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 9px, rgba(255,255,255,0.03) 9px 10px, transparent 10px 17px, rgba(255,255,255,0.06) 17px 20px, transparent 20px 31px),
+      radial-gradient(ellipse at center, transparent 30%, #0a0808 78%);
+    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+  }
+  .hero-art :global(.hero-logo) { position: relative; width: 62%; height: auto; filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 25%, transparent)); }
+  .hint { position: absolute; bottom: 16px; font: 400 15px/1 var(--display); color: var(--faint); text-transform: uppercase; animation: blink 2.2s steps(1) infinite; }
+
+  /* Ticker */
+  .ticker { margin-top: 72px; border-block: 2px solid var(--line); background: var(--panel); overflow: hidden; }
+  .ticker-track { display: flex; width: max-content; animation: tick 38s steps(380) infinite; }
+  .ticker span { padding: 14px 0 12px; font: 400 18px/1 var(--display); text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+  .ticker i { font-style: normal; color: var(--accent); margin: 0 28px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  .shot-hero { margin-top: 56px; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+  .card { padding: 28px; transition: border-color 0.15s steps(2); }
+  .card:hover { border-color: var(--accent-deep); }
+  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; }
+  .num { font: 400 22px/1 var(--display); color: var(--faint); }
+  .card:hover .num { color: var(--accent); }
+  .card h3 { font-size: 30px; margin: 22px 0 10px; }
+  .card p:last-child { color: var(--muted); }
+
+  .gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; margin-top: 48px; align-items: start; }
+  .gallery :global(.tall img) { max-height: 440px; object-fit: cover; object-position: top; }
+  @media (max-width: 900px) { .gallery { grid-template-columns: 1fr; } }
+  .keylist { padding: 24px; }
+  .keylist-head { font: 400 18px/1 var(--display); text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+  .keylist dl { margin: 0; display: grid; gap: 16px; }
+  .keylist dt { display: flex; gap: 5px; margin-bottom: 6px; }
+  .keylist dd { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.4; }
+  .note { margin-top: 26px; color: var(--muted); font-size: 18px; }
+  .note a, .path ol a, .small a, .foot a { color: var(--text); text-decoration: underline dotted var(--accent) 2px; text-underline-offset: 4px; }
+  .note a:hover, .path ol a:hover { color: var(--accent); }
+  code { color: var(--text); white-space: nowrap; background: var(--panel-2); padding: 0 6px; border-radius: 5px; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .swatch {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 9px 14px 9px 10px;
+    background: var(--panel); color: var(--muted);
+    border: 2px solid var(--line); border-radius: 10px;
+    font: 400 17px/1 var(--display); cursor: pointer;
+    transition: transform 0.1s steps(2), border-color 0.1s steps(2), color 0.1s steps(2);
+  }
+  .swatch span { width: 16px; height: 16px; background: var(--c); box-shadow: inset -4px -4px 0 rgba(0,0,0,0.28), inset 4px 4px 0 rgba(255,255,255,0.22); }
+  .swatch:hover { color: var(--text); transform: translateY(-4px); }
+  .swatch[aria-checked="true"] { border-color: var(--c); color: var(--text); }
+  .term { margin: 22px 0 26px; padding: 22px 24px; font: 400 18px/1.8 var(--body); overflow-x: auto; }
+  .term .p { color: var(--accent); }
+  .term .c { color: var(--faint); }
+  .term .cursor { height: 1em; }
+
+  .included { list-style: none; padding: 0; margin: 40px 0 0; }
+  .included li {
+    display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: 24px;
+    padding: 16px 12px; border-bottom: 2px dashed var(--line);
+    transition: background 0.1s steps(2);
+  }
+  .included li:hover { background: var(--panel); }
+  .included li:hover b::before { content: "▶ "; color: var(--accent); }
+  .included b { font: 400 22px/1.2 var(--display); }
+  .included span { color: var(--muted); }
+  @media (max-width: 640px) { .included li { grid-template-columns: 1fr; gap: 4px; } }
+
+  .hw { display: grid; gap: 16px; margin-top: 40px; }
+  .hw-row { display: grid; grid-template-columns: 280px 1fr auto; gap: 20px; align-items: center; padding: 18px 22px; }
+  .hw-row em { font-style: normal; font-size: 17px; color: var(--muted); }
+  .hw-row em.ok { color: var(--text); }
+  .hw-row em.ok::before { content: "■ "; color: var(--accent); }
+  @media (max-width: 760px) { .hw-row { grid-template-columns: 1fr; gap: 6px; } }
+
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 44px; }
+  @media (max-width: 900px) { .paths { grid-template-columns: 1fr; } }
+  .path { padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+  .path h3 { font-size: 34px; }
+  .path > p { color: var(--muted); }
+  .path-tag { font: 400 16px/1 var(--display); text-transform: uppercase; color: var(--accent); }
+  .path ol { margin: 4px 0 0; padding-left: 22px; color: var(--muted); display: grid; gap: 8px; }
+  .path .cta { margin-top: auto; padding-top: 12px; }
+  .small { font-size: 16px; color: var(--muted); }
+
+  .foot { margin-top: 140px; padding: 32px 0 56px; border-top: 2px dashed var(--line); display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+  .foot-brand { display: flex; align-items: center; gap: 12px; font: 400 22px/1 var(--display); }
+  .foot nav { display: flex; gap: 22px; font: 400 18px/1 var(--display); }
+  .foot nav a { color: var(--muted); text-decoration: none; }
+  .foot nav a:hover { color: var(--accent); }
+  .foot > p { grid-column: 1 / -1; max-width: 86ch; }
+  .faint { color: var(--faint); font-family: var(--body); font-size: 16px; }
+</style>
