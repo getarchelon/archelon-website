@@ -27,14 +27,14 @@ const agents = [
     body: "Group agents into spaces from the sidebar, one per project, each with its own agents. Switching is instant, and closing a space closes its agents with it.",
   },
   {
-    keys: ["Super", "Shift", "A"],
+    keys: ["Super", "P"],
     title: "archpilot",
-    body: "A chat window for changing your setup. “Make the gaps smaller.” “Install VS Code and theme it to match.” It does it, checks it works, and shows what changed.",
+    body: "A terminal app for changing your setup. “Make the gaps smaller.” “Install VS Code and theme it to match.” It does it, checks it works, and shows the diff. All keyboard.",
   },
   {
     keys: ["archpilot undo"],
     title: "Undo anything",
-    body: "Every turn snapshots your dotfiles, /etc and the package list. Roll back in one click, or from any terminal if the desktop breaks. Sandbox mode keeps agents to your home folder.",
+    body: "Every archpilot turn snapshots your dotfiles, /etc and the package list. Ctrl+U rolls it back, or archpilot undo from any terminal if the desktop breaks. Sandbox mode keeps agents to your home folder.",
   },
 ];
 
@@ -42,6 +42,7 @@ const keys = [
   { k: ["Super", "Space"], d: "Launcher: apps, files, settings, maths" },
   { k: ["Super", "↑↓"], d: "Step through workspaces, desktop at the far end" },
   { k: ["Super", "D"], d: "Show the desktop, and back" },
+  { k: ["Super", "P"], d: "archpilot: change your setup by asking" },
   { k: ["Super", "Tab"], d: "Every workspace at once" },
   { k: ["Print"], d: "Screenshot an area" },
   { k: ["Ctrl", "Print"], d: "Record an area; again to stop" },
