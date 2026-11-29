@@ -1,7 +1,7 @@
 ---
 // Pixel trail: the pointer leaves accent-coloured squares on an 8px grid that fade out in
 // steps. `pixel-burst` events ({x, y, n}) throw a handful of squares out from a point.
-// Off for touch screens and reduced motion; never blocks clicks (pointer-events: none).
+// Touch screens get a burst per tap instead. Off with reduced motion; never blocks clicks (pointer-events: none).
 ---
 
 <canvas id="pixel-trail" aria-hidden="true"></canvas>
@@ -80,6 +80,15 @@
         lx = gx; ly = gy;
       }, { passive: true });
     }
+
+    // Touch screens have no trail; a tap throws a small burst instead.
+    addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return;
+      for (let i = 0; i < 10; i++) {
+        const ang = Math.random() * Math.PI * 2, sp = 1.5 + Math.random() * 3;
+        add(e.clientX, e.clientY, Math.cos(ang) * sp, Math.sin(ang) * sp - 2, 26 + Math.random() * 10);
+      }
+    }, { passive: true });
 
     addEventListener("pixel-burst", (e) => {
       const { x, y, n = 24 } = (e as CustomEvent).detail || {};
