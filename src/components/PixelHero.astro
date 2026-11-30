@@ -1,0 +1,280 @@
+---
+// The hero's backdrop: one live pixel grid behind the headline. The turtle (the logo,
+// from branding/logo/logo.svg) swims where [data-turtle-slot] is, paddling, with bubbles
+// rising off it and a dithered glow in the accent; pixel swells roll along the bottom; the
+// grid lights up under the pointer and a click (or a burst from the logo) sends a ripple.
+// Everything is drawn at one cell per pixel into a small buffer, then scaled up crisp.
+// Reduced motion: one still frame. Offscreen or in a hidden tab: paused.
+import raw from "../assets/logo.svg?raw";
+
+const px: [number, number, string][] = [];
+for (const m of raw.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\d+)" fill="(#[0-9a-f]{6})"\/>/g)) {
+  const [, x, y, w, , fill] = m;
+  for (let i = 0; i < +w; i++) px.push([+x + i, +y, fill]);
+}
+---
+
+<canvas class="pixel-hero" data-turtle={JSON.stringify(px)} aria-hidden="true"></canvas>
+
+<script>
+  type Px = [number, number, string];
+  type RGB = [number, number, number];
+
+  const cv = document.querySelector<HTMLCanvasElement>(".pixel-hero");
+  if (cv) start(cv);
+
+  function start(cv: HTMLCanvasElement) {
+    const host = cv.parentElement as HTMLElement;
+    const slot = host.querySelector<HTMLElement>("[data-turtle-slot]");
+    const ctx = cv.getContext("2d")!;
+    const buf = document.createElement("canvas");
+    const bctx = buf.getContext("2d")!;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const turtle = JSON.parse(cv.dataset.turtle || "[]") as Px[];
+    const TW = 21, TH = 19;
+    const BG: RGB = [9, 9, 11];
+    // 4x4 ordered dither: the threshold for each cell, 0..1
+    const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
+
+    let C = 6, T = 2, dpr = 1;              // css px per cell, cells per turtle pixel
+    let cols = 0, rows = 0, img: ImageData, data: Uint8ClampedArray;
+    let accent: RGB = [225, 29, 72];
+    const readAccent = () => {
+      const m = /#([0-9a-f]{6})/i.exec(getComputedStyle(document.documentElement).getPropertyValue("--accent"));
+      if (m) { const n = parseInt(m[1], 16); accent = [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+    };
+    readAccent();
+    new MutationObserver(readAccent).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
+
+    // Turtle frames: B lifts the front flippers a pixel and drops the back ones.
+    const isSkin = (c: string) => c === "#969698";
+    const frameA = turtle;
+    const frameB: Px[] = turtle.map(([x, y, c]) => {
+      if (!isSkin(c)) return [x, y, c];
+      if (y >= 4 && y <= 9 && (x <= 6 || x >= 14)) return [x, y - 1, c];
+      if (y >= 14 && y <= 17 && (x <= 7 || x >= 13)) return [x, y + 1, c];
+      return [x, y, c];
+    });
+    // Skin first, so the shell sits on top of the flippers.
+    for (const f of [frameA, frameB]) f.sort((a, b) => Number(isSkin(b[2])) - Number(isSkin(a[2])));
+
+    let pointer: { x: number; y: number } | null = null;
+    const trail: { x: number; y: number; life: number }[] = [];
+    const ripples: { x: number; y: number; t0: number }[] = [];
+    let bubbles: { x: number; y: number; vy: number; ph: number }[] = [];
+    let motes: { x: number; y: number; ph: number; sp: number }[] = [];
+
+    function resize() {
+      const r = host.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      C = r.width < 640 ? 5 : 6;
+      // The turtle fills its slot: whole cells per turtle pixel, at least one.
+      const sh = slot ? slot.getBoundingClientRect().height : 200;
+      T = Math.max(1, Math.floor(sh / (TH * C)));
+      cols = Math.ceil(r.width / C);
+      rows = Math.ceil(r.height / C);
+      cv.width = Math.round(r.width * dpr);
+      cv.height = Math.round(r.height * dpr);
+      buf.width = cols; buf.height = rows;
+      img = bctx.createImageData(cols, rows);
+      data = img.data;
+      ctx.imageSmoothingEnabled = false;
+      // Plankton: a sparse scatter that twinkles and drifts up.
+      motes = Array.from({ length: Math.round((cols * rows) / 650) }, () => ({
+        x: Math.random() * cols, y: Math.random() * rows, ph: Math.random() * 6.28, sp: 0.2 + Math.random() * 0.6,
+      }));
+    }
+
+    // Blend a colour into one cell.
+    function put(x: number, y: number, c: RGB, a: number) {
+      x |= 0; y |= 0;
+      if (x < 0 || y < 0 || x >= cols || y >= rows || a <= 0) return;
+      const i = (y * cols + x) * 4;
+      if (a >= 1) { data[i] = c[0]; data[i + 1] = c[1]; data[i + 2] = c[2]; return; }
+      data[i] += (c[0] - data[i]) * a;
+      data[i + 1] += (c[1] - data[i + 1]) * a;
+      data[i + 2] += (c[2] - data[i + 2]) * a;
+    }
+    const mix = (a: RGB, b: RGB, t: number): RGB => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    const dith = (x: number, y: number) => BAYER[((y & 3) << 2) | (x & 3)];
+
+    function turtleBox() {
+      const h = host.getBoundingClientRect();
+      if (!slot) return { x: cols / 2 - (TW * T) / 2, y: 12 };
+      const s = slot.getBoundingClientRect();
+      return { x: (s.left - h.left + s.width / 2) / C - (TW * T) / 2, y: (s.top - h.top + s.height / 2) / C - (TH * T) / 2 };
+    }
+
+    function frame(ms: number) {
+      const t = ms / 1000;
+      // Background: flat, then a faint dot grid.
+      for (let i = 0; i < data.length; i += 4) { data[i] = BG[0]; data[i + 1] = BG[1]; data[i + 2] = BG[2]; data[i + 3] = 255; }
+      const dot = mix(BG, [255, 255, 255], 0.045);
+      for (let y = 2; y < rows; y += 6) for (let x = 2; x < cols; x += 6) put(x, y, dot, 1);
+
+      // The glow behind the turtle: dithered rings of accent.
+      const tb = turtleBox();
+      const bob = reduce ? 0 : Math.round(Math.sin(t * 1.3) * 1.5);
+      const sway = reduce ? 0 : Math.round(Math.sin(t * 0.45) * 3);
+      const tx = Math.round(tb.x) + sway, ty = Math.round(tb.y) + bob;
+      const gx = tx + (TW * T) / 2, gy = ty + (TH * T) / 2;
+      // Four stepped bands, dithered only where one band meets the next.
+      const GR = TW * T * 1.25;
+      for (let y = Math.max(0, gy - GR) | 0; y < Math.min(rows, gy + GR); y++) {
+        for (let x = Math.max(0, gx - GR * 1.5) | 0; x < Math.min(cols, gx + GR * 1.5); x++) {
+          const d = Math.hypot((x - gx) / 1.5, y - gy) / GR;
+          if (d >= 1) continue;
+          const lv = (1 - d) ** 1.6 * 4;
+          const band = Math.floor(lv) + (lv % 1 > dith(x, y) ? 1 : 0);
+          if (band > 0) put(x, y, mix(BG, accent, band * 0.06), 1);
+        }
+      }
+
+      // Plankton
+      for (const m of motes) {
+        if (!reduce) { m.y -= m.sp * 0.05; if (m.y < 0) { m.y = rows; m.x = Math.random() * cols; } }
+        const tw = 0.5 + 0.5 * Math.sin(t * 2 * m.sp + m.ph);
+        put(m.x, m.y, mix(BG, tw > 0.85 ? accent : [200, 200, 210], 0.12 + tw * 0.28), 1);
+      }
+
+      // The pointer: the grid lights up under it, with a fading trail.
+      const lights = pointer ? [{ x: pointer.x, y: pointer.y, life: 1 }, ...trail] : trail;
+      for (const p of lights) {
+        const R = 10 + 6 * p.life;
+        for (let y = Math.max(0, p.y - R) | 0; y < Math.min(rows, p.y + R); y++) {
+          for (let x = Math.max(0, p.x - R) | 0; x < Math.min(cols, p.x + R); x++) {
+            const d = Math.hypot(x - p.x, y - p.y) / R;
+            if (d >= 1) continue;
+            const v = (1 - d) * p.life;
+            if ((x % 6 === 2 && y % 6 === 2)) put(x, y, accent, Math.min(1, v * 1.6));
+            else if (v * 0.35 > dith(x, y)) put(x, y, mix(BG, accent, 0.22), 1);
+          }
+        }
+      }
+      for (const p of trail) p.life -= 0.06;
+      while (trail.length && trail[trail.length - 1].life <= 0) trail.pop();
+
+      // Ripples: a ring of cells, growing and fading.
+      for (const r of ripples) {
+        const age = t - r.t0;
+        const rad = age * 46, fade = 1 - age / 1.3;
+        if (fade <= 0) continue;
+        const n = Math.max(12, Math.round(rad * 6.3));
+        for (let k = 0; k < n; k++) {
+          const a = (k / n) * Math.PI * 2;
+          put(r.x + Math.cos(a) * rad, r.y + Math.sin(a) * rad, accent, fade);
+          if (k % 3 === 0) put(r.x + Math.cos(a) * rad * 0.82, r.y + Math.sin(a) * rad * 0.82, [255, 255, 255], fade * 0.4);
+        }
+      }
+      for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t0 > 1.3) ripples.splice(i, 1);
+
+      // Bubbles off the turtle's head.
+      if (!reduce && Math.random() < 0.06) bubbles.push({ x: gx + (Math.random() - 0.5) * 6, y: ty - 1, vy: 0.25 + Math.random() * 0.25, ph: Math.random() * 6.28 });
+      bubbles = bubbles.filter((b) => b.y > -2);
+      for (const b of bubbles) {
+        b.y -= b.vy;
+        const x = b.x + Math.round(Math.sin(b.y * 0.25 + b.ph) * 1.2);
+        const fade = Math.min(1, b.y / 30);
+        put(x, b.y, [235, 235, 240], 0.55 * fade);
+        if (b.vy > 0.42) { put(x + 1, b.y, [235, 235, 240], 0.35 * fade); put(x, b.y - 1, [235, 235, 240], 0.35 * fade); }
+      }
+
+      // The turtle.
+      const fr = reduce || Math.floor(t / 0.42) % 2 === 0 ? frameA : frameB;
+      const keel = accent, keelDark = mix(accent, BG, 0.45);
+      for (const [x, y, c] of fr) {
+        const col: RGB =
+          c === "#d2142c" ? keel :
+          c === "#780a1a" ? keelDark :
+          c === "#ffffff" ? [255, 255, 255] :
+          c === "#969698" ? [150, 150, 156] : [232, 232, 230];
+        for (let j = 0; j < T; j++) for (let i = 0; i < T; i++) put(tx + x * T + i, ty + y * T + j, col, 1);
+      }
+
+      // The sea: three layers of stepped swells, dithered deeper down, foam on the front crests.
+      const seaTop = rows - Math.round(200 / C);
+      const layers: { base: number; amp: number; f: number; s: number; c: number }[] = [
+        { base: seaTop, amp: 3, f: 0.045, s: 0.5, c: 0.07 },
+        { base: seaTop + 8, amp: 3, f: 0.06, s: -0.7, c: 0.12 },
+        { base: seaTop + 16, amp: 4, f: 0.035, s: 0.9, c: 0.18 },
+      ];
+      for (const L of layers) {
+        const colr = mix(BG, accent, L.c);
+        for (let x = 0; x < cols; x++) {
+          const tt = reduce ? 0 : t;
+          const h = Math.round(L.base + L.amp * Math.sin(x * L.f + tt * L.s) + 1.5 * Math.sin(x * L.f * 2.7 - tt * L.s * 1.6));
+          for (let y = Math.max(0, h); y < rows; y++) {
+            const depth = (y - h) / 26;
+            put(x, y, depth > dith(x, y) + 0.35 ? mix(colr, BG, 0.35) : colr, 1);
+          }
+          if (L === layers[2] && Math.sin(x * L.f + tt * L.s) > 0.82) put(x, h, mix(accent, [255, 255, 255], 0.35), 0.85);
+        }
+      }
+      // Fade the sea into the page at the very bottom.
+      const FADE = Math.round(90 / C);
+      for (let y = rows - FADE; y < rows; y++) {
+        const a = ((y - (rows - FADE)) / FADE) ** 0.8;
+        for (let x = 0; x < cols; x++) if (a > dith(x, y)) put(x, y, BG, 1);
+      }
+
+      bctx.putImageData(img, 0, 0);
+      ctx.drawImage(buf, 0, 0, cols, rows, 0, 0, cols * C * dpr, rows * C * dpr);
+    }
+
+    // Draw at ~30 frames a second: stepped motion suits pixels, and it's half the work.
+    let running = false, visible = true, last = 0, raf = 0;
+    const loop = (ms: number) => {
+      if (!running) return;
+      raf = requestAnimationFrame(loop);
+      if (ms - last < 33) return;
+      last = ms;
+      frame(ms);
+    };
+    const play = () => {
+      const want = !reduce && visible && !document.hidden;
+      if (want && !running) { running = true; raf = requestAnimationFrame(loop); }
+      if (!want && running) { running = false; cancelAnimationFrame(raf); }
+    };
+
+    resize();
+    frame(performance.now());
+    new ResizeObserver(() => { resize(); frame(performance.now()); }).observe(host);
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; play(); }).observe(host);
+    document.addEventListener("visibilitychange", play);
+    play();
+
+    const toCell = (cx: number, cy: number) => {
+      const r = host.getBoundingClientRect();
+      return { x: (cx - r.left) / C, y: (cy - r.top) / C, inside: cy >= r.top && cy <= r.bottom };
+    };
+    host.addEventListener("pointermove", (e) => {
+      const p = toCell(e.clientX, e.clientY);
+      if (pointer && Math.hypot(p.x - pointer.x, p.y - pointer.y) > 3) {
+        trail.unshift({ x: pointer.x, y: pointer.y, life: 0.7 });
+        if (trail.length > 14) trail.pop();
+      }
+      pointer = p;
+    });
+    host.addEventListener("pointerleave", () => (pointer = null));
+    const ripple = (cx: number, cy: number) => {
+      const p = toCell(cx, cy);
+      if (!p.inside || reduce) return;
+      ripples.push({ x: p.x, y: p.y, t0: performance.now() / 1000 });
+    };
+    host.addEventListener("pointerdown", (e) => {
+      if ((e.target as HTMLElement).closest("a, button, input, code, pre")) return;
+      ripple(e.clientX, e.clientY);
+    });
+    window.addEventListener("pixel-burst", (e) => {
+      const d = (e as CustomEvent).detail;
+      if (d) ripple(d.x, d.y);
+    });
+  }
+</script>
+
+<style>
+  .pixel-hero {
+    position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0;
+    image-rendering: pixelated; pointer-events: none;
+  }
+</style>

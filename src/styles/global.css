@@ -147,6 +147,19 @@ code {
 .shot img { width: 100%; }
 .shot figcaption { margin-top: 14px; font-size: 14px; color: var(--faint); text-align: center; }
 
+/* Pixel effects (scripts/pixels.ts): a veil of blocks over headings until they resolve,
+   and a mosaic over screenshots until they sharpen. Hidden until the script takes over,
+   so nothing flashes; without JS (no .js class) everything just shows. */
+[data-pixel-in] { position: relative; }
+.js [data-pixel-in]:not(.px-on) { opacity: 0; }
+.pixel-veil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; }
+.mosaic { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; image-rendering: pixelated; transition: opacity 0.25s steps(3); }
+.mosaic.out { opacity: 0; }
+
+/* A small blinking block before each eyebrow, like a cursor. */
+.eyebrow::before { content: ""; width: 7px; height: 7px; background: currentColor; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
 /* Fade in as you scroll (only with JS; without it everything just shows) */
 .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .js .reveal.in { opacity: 1; transform: none; }
@@ -155,4 +168,5 @@ code {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .js [data-pixel-in]:not(.px-on) { opacity: 1; }
 }
