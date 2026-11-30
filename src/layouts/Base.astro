@@ -1,6 +1,8 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/500.css";
 import "../styles/global.css";
-import PixelTrail from "../components/PixelTrail.astro";
 
 interface Props {
   title?: string;
@@ -19,25 +21,33 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#0d0909" />
-    <link rel="preload" href="/fonts/pixel-display.woff" as="font" type="font/woff" crossorigin />
-    <link rel="preload" href="/fonts/pixel-body.woff" as="font" type="font/woff" crossorigin />
+    <meta name="theme-color" content="#09090b" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <!-- The accent picked in the Themes section, applied before first paint -->
+    <!-- JS on: things fade in as they scroll into view. The accent picked in the Themes
+         section is applied before first paint. -->
     <script is:inline>
+      document.documentElement.classList.add("js");
       try {
-        const a = localStorage.getItem("archy47-accent-v2");
+        const a = localStorage.getItem("archy47-accent-v3");
         if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty("--accent", a);
       } catch {}
     </script>
   </head>
   <body>
     <slot />
-    <PixelTrail />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        }),
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>

@@ -2,131 +2,152 @@
 import Base from "../layouts/Base.astro";
 import CopyCommand from "../components/CopyCommand.astro";
 import PixelLogo from "../components/PixelLogo.astro";
-import PixelShot from "../components/PixelShot.astro";
+import Shot from "../components/Shot.astro";
 import { REPO, ISO_REPO, USB_MAKER, INSTALL_CMD, THEMES, RELEASE, IMAGE, day } from "../site";
 import desktop from "../assets/shots/desktop.png";
 import windows from "../assets/shots/windows.png";
-import launcher from "../assets/shots/launcher.png";
 import widgets from "../assets/shots/widgets.png";
 import themes from "../assets/shots/themes.png";
+import ring from "../assets/shots/ring.png";
+import ringSpaces from "../assets/shots/ring-spaces.png";
+import spotlightApps from "../assets/shots/spotlight-apps.png";
+import spotlightAnswer from "../assets/shots/spotlight-answer.png";
 
-// Pixel-art icons, drawn on an 8x8 grid.
-const github = `<svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-1v-2h-2v2h-1v-1h-1v-1h-1v-4h1v-1h1zM2 2v2h1v-1h2v1h1v-2z"/></svg>`;
-const download = `<svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M3 0h2v3h2v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h2zM0 7h8v1h-8z"/></svg>`;
-const arrow = `<svg viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M2 1h1v1h1v1h1v2h-1v1h-1v1h-1z"/></svg>`;
+const icon = {
+  github: `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>`,
+  download: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10"/></svg>`,
+  arrow: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>`,
+};
 
 const agents = [
-  {
-    keys: ["Super", "C"],
-    title: "The agent surface",
-    body: "Claude Code, Codex, Grok or Antigravity, one key away, tiled side by side over a dimmed desktop. Super + Shift + + adds another; swipe three fingers to move between them.",
-  },
-  {
-    keys: ["3 fingers", "↑↓"],
-    title: "Spaces",
-    body: "Group agents into spaces from the sidebar, one per project, each with its own agents. Switching is instant, and closing a space closes its agents with it.",
-  },
-  {
-    keys: ["Super", "P"],
-    title: "archpilot",
-    body: "A terminal app for changing your setup. “Make the gaps smaller.” “Install VS Code and theme it to match.” It does it, checks it works, and shows the diff. All keyboard.",
-  },
-  {
-    keys: ["archpilot undo"],
-    title: "Undo anything",
-    body: "Every archpilot turn snapshots your dotfiles, /etc and the package list. Ctrl+U rolls it back, or archpilot undo from any terminal if the desktop breaks. Sandbox mode keeps agents to your home folder.",
-  },
+  { keys: ["Super", "C"], title: "The agent surface", body: "Claude Code, Codex, Grok or Antigravity, one key away, side by side over a dimmed desktop. It slides away when you open an app or go Home." },
+  { keys: ["Super", "P"], title: "archpilot", body: "Ask for a change in plain words: “make the gaps smaller”, “install VS Code and theme it to match”. It does it, checks it works, and shows the diff." },
+  { keys: ["Ctrl", "U"], title: "Undo anything", body: "Every archpilot turn snapshots your dotfiles, /etc and the package list. Roll it back from the app, or with archpilot undo from any terminal." },
+  { keys: ["pkexec"], title: "You approve root", body: "Agents work as you. Anything that needs root asks for your password in a dialog first, so nothing changes the system behind your back." },
+];
+
+const ringPoints = [
+  ["Point, let go", "Eight fundamentals around the pointer: search, spaces, agents, pilot, Home, a terminal, Files and quit."],
+  ["Your spaces", "Point at spaces and your workspaces fan out as circles, each showing what's on it."],
+  ["It knows", "With the agents or the pilot open, their slice closes them. Q quits the app you're in."],
+];
+
+const searchPoints = [
+  ["Everything at once", "Apps, open windows, files, settings and Archy47's own actions, ranked as you type."],
+  ["Answers, instantly", "Sums, units, currencies, colours and dates, right in the list. Enter copies."],
+  ["Browse by use", "Type apps and everything installed is grouped by what it's for. Drill in, or ask the pilot."],
 ];
 
 const keys = [
-  { k: ["Super", "Space"], d: "Launcher: apps, files, settings, maths" },
-  { k: ["Super", "↑↓"], d: "Step through workspaces, desktop at the far end" },
-  { k: ["Super", "D"], d: "Show the desktop, and back" },
-  { k: ["Super", "P"], d: "archpilot: change your setup by asking" },
-  { k: ["Super", "Tab"], d: "Every workspace at once" },
-  { k: ["Print"], d: "Screenshot an area" },
-  { k: ["Ctrl", "Print"], d: "Record an area; again to stop" },
+  { k: ["Super"], d: "Hold: the Super ring" },
+  { k: ["Super", "Space"], d: "Search everything" },
+  { k: ["Super", "1–9"], d: "The 1st to 9th workspace" },
+  { k: ["Super", "D"], d: "Home, and back" },
+  { k: ["Super", "Q"], d: "Quit the app" },
+  { k: ["Alt", "Shift", "4"], d: "Screenshot an area" },
 ];
 
 const included = [
-  ["Hyprland + Archy47 Shell", "Tiling, the bar, launcher, notifications, lock screen, desktop widgets"],
+  ["Hyprland + Archy47 Shell", "Tiling, the bar, search, notifications, lock screen, desktop widgets"],
   ["Ghostty", "The terminal, themed to match"],
   ["Google Chrome", "The default browser (Firefox where Chrome can't go)"],
-  ["Files + Email", "A fast file manager with thumbnails, and Geary"],
+  ["COSMIC Files + Geary", "A fast file manager with thumbnails, and email"],
   ["Capture", "Screenshots and screen recording, straight to the clipboard"],
   ["Essentials", "PipeWire, Bluetooth, NetworkManager, power profiles, zram, GitHub CLI"],
   ["--gaming", "Steam, gamemode and MangoHud, if you want them"],
 ];
 
-// Download: the newest USB image's release; the releases page until the first one exists.
 const imageHref = IMAGE?.url ?? `${ISO_REPO}/releases`;
 const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is on the releases page";
-
-const ticker = ["Super+C: agents", "Arch underneath", "Every root change asks first", "Undo anything", "Pixel-perfect", "One colour, everything", "Hyprland", "Offline USB install"];
 ---
 
 <Base>
-  <div class="edge"></div>
+  <div class="glow" aria-hidden="true"></div>
 
-  <header class="top wrap">
-    <a class="brand" href="/" aria-label="Archy47 home">
-      <PixelLogo size={30} interactive={false} />
-      <span>Archy47</span>
-    </a>
-    <nav aria-label="Sections">
-      <a href="#agents">Agents</a>
-      <a href="#desktop">Desktop</a>
-      <a href="#themes">Themes</a>
-      <a href="#install">Install</a>
-    </nav>
-    <a class="btn small" href={REPO}><Fragment set:html={github} />GitHub</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/" aria-label="Archy47 home">
+        <PixelLogo size={24} interactive={false} />
+        <span>Archy47</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#ring">Super ring</a>
+        <a href="#search">Search</a>
+        <a href="#agents">Agents</a>
+        <a href="#themes">Themes</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="btn small" href={REPO}><Fragment set:html={icon.github} />GitHub</a>
+    </div>
   </header>
 
   <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <p class="tab"><b>File 47</b><a class="ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> · Arch Linux · Hyprland · x86_64</p>
-        <h1>The agentic<br /><span class="nowrap">Arch Linux<span class="cursor" aria-hidden="true"></span></span></h1>
-        <p class="lede">
-          Your AI assistants live one key away, know where everything on the system is, and change
-          it for you, with every root change behind a password prompt you approve.
-        </p>
-        <div class="cta">
-          <a class="btn primary" href="#install"><Fragment set:html={download} />Get Archy47<span class="arrow"><Fragment set:html={arrow} /></span></a>
-          <a class="btn" href={REPO}><Fragment set:html={github} />Source<span class="arrow"><Fragment set:html={arrow} /></span></a>
-        </div>
+    <section class="hero wrap center">
+      <a class="pill reveal" href={RELEASE.url}>
+        <span class="dot"></span><span data-v="tag">v{RELEASE.version}</span>
+        <span class="pill-sep"></span>The Super ring and one search for everything
+        <Fragment set:html={icon.arrow} />
+      </a>
+      <h1 class="reveal">The agentic<br />Arch Linux.</h1>
+      <p class="lede reveal">
+        Your AI assistants live one key away, know where everything on the system is, and change
+        it for you, with every root change behind a password prompt you approve.
+      </p>
+      <div class="cta reveal">
+        <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archy47</a>
+        <a class="btn" href={REPO}><Fragment set:html={icon.github} />View source</a>
       </div>
-      <div class="hero-art">
-        <div class="stripes" aria-hidden="true"></div>
-        <PixelLogo size={260} class="hero-logo" />
-        <p class="hint" aria-hidden="true"><span class="h-mouse">hover me · click me</span><span class="h-touch">tap me</span></p>
-      </div>
-      <div class="hero-cmd">
-        <CopyCommand command={INSTALL_CMD} label="Already on Arch? One command:" />
+      <div class="hero-cmd reveal">
+        <CopyCommand command={INSTALL_CMD} label="Already on Arch? One command" />
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        {[0, 1].map(() => ticker.map((t) => <span>{t}<i>■</i></span>))}
-      </div>
-    </div>
+    <section class="wrap hero-shot">
+      <Shot src={desktop} alt="The Archy47 desktop: a flat bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
+    </section>
 
-    <section class="wrap shot-hero">
-      <PixelShot src={desktop} alt="The Archy47 desktop: the bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" caption="archy47 · the desktop" widths={[640, 1100, 1920]} sizes="(max-width: 1180px) 100vw, 1180px" eager />
+    <section id="ring" class="section wrap">
+      <div class="split">
+        <div class="split-copy reveal">
+          <p class="eyebrow">New in 0.3 · the Super ring</p>
+          <h2>Hold Super.</h2>
+          <p class="lede">A ring opens right where your pointer is. Point at what you want and let go. No shortcuts to learn first.</p>
+          <ul class="points">
+            {ringPoints.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+          </ul>
+        </div>
+        <div class="split-art">
+          <Shot src={ring} alt="The Super ring open over the desktop: eight slices around a small face" sizes="(max-width: 900px) 100vw, 640px" />
+        </div>
+      </div>
+      <Shot class="wide-shot" src={ringSpaces} alt="Pointing at spaces in the Super ring: the workspaces fan out around it as circles" caption="Point at spaces and your workspaces come out to meet you." />
+    </section>
+
+    <section id="search" class="section wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Super + Space</p>
+        <h2>One search for everything.</h2>
+        <p class="lede">Built from scratch for Archy47: apps, windows, files, settings and answers in one place. Anything it can't find, the pilot can do.</p>
+      </div>
+      <div class="duo">
+        <Shot src={spotlightApps} alt="The search browsing installed apps grouped by use" caption="Type “apps” to browse everything installed, grouped by use." sizes="(max-width: 900px) 100vw, 570px" />
+        <Shot src={spotlightAnswer} alt="The search answering 5 km in miles" caption="Answers right in the list: sums, units, currencies, colours, dates." sizes="(max-width: 900px) 100vw, 570px" />
+      </div>
+      <div class="trio">
+        {searchPoints.map(([t, d]) => <div class="mini reveal"><b>{t}</b><span>{d}</span></div>)}
+      </div>
     </section>
 
     <section id="agents" class="section wrap">
-      <p class="tab"><b>01</b>Agents</p>
-      <h2>Built around the assistants you already use.</h2>
-      <p class="lede">
-        Sign in with your own accounts. Claude Code and Codex get Archy47's guide to the system, so
-        they know where every setting lives and how to check their work.
-      </p>
+      <div class="center reveal">
+        <p class="eyebrow">Agents</p>
+        <h2>Built around the assistants you already use.</h2>
+        <p class="lede">Sign in with your own accounts. Claude Code and Codex get Archy47's guide to the system, so they know where every setting lives and how to check their work.</p>
+      </div>
       <div class="cards">
-        {agents.map((a, i) => (
-          <article class="panel lock card">
-            <p class="card-top"><span class="keys">{a.keys.map((k) => <kbd>{k}</kbd>)}</span><span class="num">0{i + 1}</span></p>
+        {agents.map((a) => (
+          <article class="panel card reveal">
+            <span class="keys">{a.keys.map((k) => <kbd>{k}</kbd>)}</span>
             <h3>{a.title}</h3>
             <p>{a.body}</p>
           </article>
@@ -135,92 +156,81 @@ const ticker = ["Super+C: agents", "Arch underneath", "Every root change asks fi
     </section>
 
     <section id="desktop" class="section wrap">
-      <p class="tab"><b>02</b>Desktop</p>
-      <h2>Pixel-sharp. Quick. Out of your way.</h2>
-      <p class="lede">
-        Pixel fonts, rounded corners, one accent colour and no clutter. Windows tile themselves, and
-        the pointer stays exactly where you leave it.
-      </p>
+      <div class="center reveal">
+        <p class="eyebrow">Desktop</p>
+        <h2>Quick, quiet and out of your way.</h2>
+        <p class="lede">Windows tile themselves and open to the right, so nothing shuffles. One accent colour, no clutter.</p>
+      </div>
       <div class="gallery">
-        <PixelShot src={windows} alt="Two Ghostty terminals tiled by Hyprland, running fastfetch and btop" caption="hyprland tiling · ghostty" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 760px" />
-        <PixelShot src={widgets} alt="Desktop widgets: clock, weather, calendar and agent limits" caption="widgets" widths={[360]} class="tall" />
-        <PixelShot src={launcher} alt="The launcher open over the desktop" caption="launcher · super + space" widths={[640, 1100, 1600]} sizes="(max-width: 900px) 100vw, 760px" />
-        <div class="panel lock keylist">
-          <p class="keylist-head">Controls</p>
-          <dl>
-            {keys.map((x) => (
-              <div>
-                <dt>{x.k.map((k) => <kbd>{k}</kbd>)}</dt>
-                <dd>{x.d}</dd>
-              </div>
-            ))}
-          </dl>
+        <Shot src={windows} alt="Ghostty terminals tiled by Hyprland, running fastfetch and btop" caption="Hyprland tiling, with Ghostty" sizes="(max-width: 900px) 100vw, 760px" />
+        <div class="side">
+          <Shot class="tall" src={widgets} alt="Desktop widgets: clock, weather, calendar and agent limits" caption="Widgets on Home" widths={[360, 720]} sizes="360px" />
+          <div class="panel keylist reveal">
+            <dl>
+              {keys.map((x) => (
+                <div><dt>{x.k.map((k) => <kbd>{k}</kbd>)}</dt><dd>{x.d}</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
-      <p class="note">
-        Want a different feel?{" "}<code>archy47-style elegant</code>, <code>agent</code> or <code>default</code> changes the whole look in one go.
-      </p>
     </section>
 
     <section id="themes" class="section wrap">
-      <p class="tab"><b>03</b>Themes</p>
-      <h2>One colour recolours everything.</h2>
-      <p class="lede">
-        Bar, launcher, borders, GTK and Qt apps, the terminal, your editors: all one accent. Pick one
-        and this page follows, just like the desktop does.
-      </p>
-      <div class="swatches" role="radiogroup" aria-label="Accent colour">
+      <div class="center reveal">
+        <p class="eyebrow">Themes</p>
+        <h2>One colour recolours everything.</h2>
+        <p class="lede">The bar, borders, GTK and Qt apps, the terminal and your editors all follow one accent. Pick one: this page follows too.</p>
+      </div>
+      <div class="swatches reveal" role="radiogroup" aria-label="Accent colour">
         {THEMES.map((t, i) => (
-          <button class="swatch" role="radio" aria-checked={i === 0 ? "true" : "false"} data-hex={t.hex} style={`--c:${t.hex}`}>
+          <button class="swatch" role="radio" aria-checked={i === 0 ? "true" : "false"} data-hex={t.hex} style={`--c:${t.hex}`} title={t.name}>
             <span></span>{t.name}
           </button>
         ))}
       </div>
-      <pre class="panel term"><span class="p">$</span> archy47-theme ocean       <span class="c"># or any preset</span>
+      <pre class="panel term reveal"><span class="p">$</span> archy47-theme ocean       <span class="c"># or any preset</span>
 <span class="p">$</span> archy47-theme '#3b82f6'   <span class="c"># any colour</span>
-<span class="p">$</span> archy47-theme wallpaper   <span class="c"># colours from your wallpaper</span><span class="cursor" aria-hidden="true"></span></pre>
-      <PixelShot src={themes} alt="The same desktop in four themes: crimson, ember, violet and ocean" caption="40 wallpapers · each one is a theme" widths={[640, 1100, 1936]} sizes="(max-width: 1180px) 100vw, 1180px" />
+<span class="p">$</span> archy47-theme wallpaper   <span class="c"># colours from your wallpaper</span></pre>
+      <Shot src={themes} alt="The same desktop in four themes: crimson, ember, violet and ocean" caption="40 wallpapers, each one a theme." />
     </section>
 
     <section class="section wrap">
-      <p class="tab"><b>04</b>Inventory</p>
-      <h2>Then it's just Arch.</h2>
-      <p class="lede">Official packages, <code>pacman -Syu</code>, no extra applets: the shell already does Wi-Fi, Bluetooth, audio and notifications.</p>
-      <ul class="included">
-        {included.map(([t, d]) => (
-          <li><b>{t}</b><span>{d}</span></li>
-        ))}
-      </ul>
+      <div class="two">
+        <div class="reveal">
+          <p class="eyebrow">Inside</p>
+          <h2>Then it's just Arch.</h2>
+          <p class="lede">Official packages and <code>pacman -Syu</code>. No extra applets: the shell already does Wi-Fi, Bluetooth, audio and notifications.</p>
+        </div>
+        <ul class="included reveal">
+          {included.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+        </ul>
+      </div>
     </section>
 
     <section id="hardware" class="section wrap">
-      <p class="tab"><b>05</b>Hardware</p>
-      <h2>Any x86_64 PC. Laptops get their drivers.</h2>
-      <p class="lede">
-        The installer reads the model from the firmware and picks a profile. Everything else gets the
-        generic one, with the right drivers for Intel, AMD and NVIDIA graphics.
-      </p>
-      <div class="hw">
-        <div class="panel lock hw-row">
-          <code>generic</code>
-          <span>Any PC or laptop</span>
-          <em>Intel · AMD · NVIDIA</em>
+      <div class="two">
+        <div class="reveal">
+          <p class="eyebrow">Hardware</p>
+          <h2>Any x86_64 PC. Laptops get their drivers.</h2>
+          <p class="lede">The installer reads the model from the firmware and picks a profile. Everything else gets the generic one, with drivers for Intel, AMD and NVIDIA graphics.</p>
         </div>
-        <div class="panel lock hw-row">
-          <code>predator-triton-500se</code>
-          <span>Predator Triton 500 SE</span>
-          <em class="ok">Tested: fans, thermals, Turbo key, hybrid GPU</em>
+        <div class="hw reveal">
+          <div class="panel hw-row"><code>generic</code><span>Any PC or laptop</span><em>Intel · AMD · NVIDIA</em></div>
+          <div class="panel hw-row"><code>predator-triton-500se</code><span>Predator Triton 500 SE</span><em class="ok">Fans, thermals, Turbo key, hybrid GPU</em></div>
+          <p class="note">Adding a laptop is one folder in <code>hardware/</code>. <a href={`${REPO}#hardware`}>How to add one</a></p>
         </div>
       </div>
-      <p class="note">Adding a laptop is one folder in <code>hardware/</code>. <a href={`${REPO}#hardware`}>How to add one</a></p>
     </section>
 
     <section id="install" class="section wrap">
-      <p class="tab"><b>06</b>Install</p>
-      <h2>Press start.</h2>
+      <div class="center reveal">
+        <p class="eyebrow">Install</p>
+        <h2>Ready when you are.</h2>
+      </div>
       <div class="paths">
-        <article class="panel lock path">
-          <p class="path-tag">Player 1 · recommended</p>
+        <article class="panel path reveal">
+          <p class="path-tag">Recommended</p>
           <h3>From a USB stick</h3>
           <p>No internet needed: every package is on the stick, so it installs at the speed of the disk.</p>
           <ol>
@@ -229,17 +239,16 @@ const ticker = ["Super+C: agents", "Arch underneath", "Every root change asks fi
             <li>Pick the disk, keyboard, time zone, user and password.</li>
           </ol>
           <div class="cta">
-            <a class="btn primary" data-v="image-href" href={imageHref}><Fragment set:html={download} />Download<span class="arrow"><Fragment set:html={arrow} /></span></a>
+            <a class="btn primary" data-v="image-href" href={imageHref}><Fragment set:html={icon.download} />Download</a>
             <a class="btn" href={ISO_REPO}>About the image</a>
           </div>
           <p class="small release">
             Archy47 <b data-v="version">{RELEASE.version}</b> · <span data-v="date">{day(RELEASE.date)}</span> ·{" "}
-            <a data-v="notes" href={RELEASE.url}>release notes</a><br />
-            <a data-v="image" href={imageHref}>{imageText}</a>
+            <a data-v="notes" href={RELEASE.url}>release notes</a> · <a data-v="image" href={imageHref}>{imageText}</a>
           </p>
         </article>
-        <article class="panel lock path">
-          <p class="path-tag">Player 2 · already on Arch</p>
+        <article class="panel path reveal">
+          <p class="path-tag">Already on Arch</p>
           <h3>On top of your install</h3>
           <p>About three minutes on a fresh Arch system with a sudo user. Anything it replaces is backed up first.</p>
           <CopyCommand command={INSTALL_CMD} />
@@ -249,35 +258,48 @@ const ticker = ["Super+C: agents", "Arch underneath", "Every root change asks fi
     </section>
 
     <section id="updates" class="section wrap">
-      <p class="tab"><b>07</b>Updates</p>
-      <h2>Fixes come to you.</h2>
-      <p class="lede">
-        <code>archy47-update</code>, or <b>Update</b> in the launcher, pulls the newest Archy47, runs{" "}
-        <code>pacman -Syu</code>, and applies small numbered fixes to your install, keeping your own
-        edits. Each runs once; <code>--dry-run</code> shows what would change.
-      </p>
-      <pre class="panel term"><span class="p">$</span> archy47-update --dry-run  <span class="c"># what would change</span>
-<span class="p">$</span> archy47-update            <span class="c"># Archy47, packages, fixes</span><span class="cursor" aria-hidden="true"></span></pre>
-      <p class="note">Releases are numbered (<a data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> now); every one gets a USB image within the hour. <a href={`${REPO}/releases`}>All releases</a></p>
+      <div class="two">
+        <div class="reveal">
+          <p class="eyebrow">Updates</p>
+          <h2>Fixes come to you.</h2>
+          <p class="lede"><code>archy47-update</code>, or Software updates in Settings, pulls the newest Archy47, runs <code>pacman -Syu</code> and applies small numbered fixes, keeping your own edits.</p>
+        </div>
+        <div class="reveal">
+          <pre class="panel term"><span class="p">$</span> archy47-update --dry-run  <span class="c"># what would change</span>
+<span class="p">$</span> archy47-update            <span class="c"># Archy47, packages, fixes</span></pre>
+          <p class="note">Releases are numbered (<a data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> now), and every one gets a USB image. <a href={`${REPO}/releases`}>All releases</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap closing center reveal">
+      <PixelLogo size={56} interactive={false} />
+      <h2>Make it yours.</h2>
+      <div class="cta">
+        <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archy47</a>
+        <a class="btn" href={REPO}><Fragment set:html={icon.github} />Star on GitHub</a>
+      </div>
     </section>
   </main>
 
   <footer class="foot wrap">
-    <div class="foot-brand">
-      <PixelLogo size={22} interactive={false} />
-      <span>Archy47</span>
-      <span class="faint"><a class="ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> · MIT licensed<span class="egg"> · psst: type 47</span></span>
+    <div class="foot-row">
+      <div class="foot-brand">
+        <PixelLogo size={18} interactive={false} />
+        <span>Archy47</span>
+        <a class="faint ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a>
+      </div>
+      <nav aria-label="Links">
+        <a href={REPO}>Source</a>
+        <a href={ISO_REPO}>USB image</a>
+        <a href={`${REPO}/releases`}>Releases</a>
+        <a href={`${REPO}/issues`}>Issues</a>
+      </nav>
     </div>
-    <nav aria-label="Links">
-      <a href={REPO}>Source</a>
-      <a href={ISO_REPO}>USB image</a>
-      <a href={`${REPO}/releases`}>Releases</a>
-      <a href={`${REPO}/issues`}>Issues</a>
-    </nav>
     <p class="faint small">
-      Archy47 builds on Arch Linux, Hyprland and DankMaterialShell, which are separate projects. It isn't
-      affiliated with any laptop maker, or with or endorsed by IO Interactive or the Hitman series.
-      Pixel fonts: IBM 3270 and Terminus (<a href="/fonts/LICENSES.txt">licences</a>).
+      MIT licensed. Archy47 builds on Arch Linux, Hyprland and DankMaterialShell, which are separate
+      projects. It isn't affiliated with any laptop maker, or with or endorsed by IO Interactive or
+      the Hitman series.
     </p>
   </footer>
 </Base>
@@ -295,7 +317,7 @@ const ticker = ["Super+C: agents", "Arch underneath", "Every root change asks fi
   Promise.all([get("archy47"), get("archy47-iso")]).then(([rel, img]) => {
     if (rel) {
       const v = rel.tag_name.replace(/^v/, "");
-      set("tag", (el) => { el.textContent = `v${v}`; (el as HTMLAnchorElement).href = rel.html_url; });
+      set("tag", (el) => { el.textContent = `v${v}`; if (el instanceof HTMLAnchorElement) el.href = rel.html_url; });
       set("version", (el) => (el.textContent = v));
       set("notes", (el) => ((el as HTMLAnchorElement).href = rel.html_url));
       set("date", (el) => (el.textContent = new Date(rel.published_at).toLocaleDateString("en-GB",
@@ -313,205 +335,150 @@ const ticker = ["Super+C: agents", "Arch underneath", "Every root change asks fi
   const mark = (hex: string) =>
     swatches.forEach((s) => s.setAttribute("aria-checked", String(s.dataset.hex?.toLowerCase() === hex.toLowerCase())));
   let saved: string | null = null;
-  try { saved = localStorage.getItem("archy47-accent-v2"); } catch {}
+  try { saved = localStorage.getItem("archy47-accent-v3"); } catch {}
   if (saved) mark(saved);
   swatches.forEach((s) =>
-    s.addEventListener("click", (e) => {
+    s.addEventListener("click", () => {
       const hex = s.dataset.hex!;
       root.style.setProperty("--accent", hex);
       mark(hex);
-      try { localStorage.setItem("archy47-accent-v2", hex); } catch {}
-      dispatchEvent(new Event("accent-change"));
-      dispatchEvent(new CustomEvent("pixel-burst", { detail: { x: e.clientX, y: e.clientY, n: 28 } }));
+      try { localStorage.setItem("archy47-accent-v3", hex); } catch {}
     }),
   );
-
-  // Easter egg: type 47 and the page throws pixels.
-  let typed = "";
-  addEventListener("keydown", (e) => {
-    if ((e.target as HTMLElement)?.closest("input, textarea")) return;
-    typed = (typed + e.key).slice(-2);
-    if (typed !== "47") return;
-    for (let i = 0; i < 9; i++)
-      setTimeout(() => dispatchEvent(new CustomEvent("pixel-burst", {
-        detail: { x: Math.random() * innerWidth, y: innerHeight * (0.2 + Math.random() * 0.5), n: 30 },
-      })), i * 110);
-    document.querySelectorAll(".hero-logo").forEach((l) => { l.classList.remove("burst"); void (l as SVGElement).getBoundingClientRect(); l.classList.add("burst"); });
-  });
 </script>
 
 <style>
-  .tab .ver, .foot .ver { color: inherit; text-decoration: none; }
-  .tab .ver:hover, .foot .ver:hover { color: var(--accent); }
-  .release { margin-top: 14px; color: var(--muted); line-height: 1.6; }
-  .release b { color: var(--text); font-weight: 400; }
-  .top { display: flex; align-items: center; gap: 28px; height: 76px; }
-  .brand { display: flex; align-items: center; gap: 12px; font: 400 26px/1 var(--display); text-decoration: none; }
-  .top nav { display: flex; gap: 26px; margin-left: auto; font: 400 18px/1 var(--display); }
-  .top nav a { color: var(--muted); text-decoration: none; }
-  .top nav a:hover { color: var(--accent); }
-  .top nav a:hover::before { content: "▶ "; font-size: 0.7em; vertical-align: 0.15em; }
-  .btn.small { padding: 9px 14px; font-size: 17px; }
-  @media (max-width: 760px) {
-    .top { flex-wrap: wrap; height: auto; padding: 16px 0 0; gap: 14px 16px; }
-    .btn.small { margin-left: auto; }
-    .top nav {
-      order: 3; width: 100%; margin: 0; gap: 8px;
-      overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
-    }
-    .top nav a { flex: none; padding: 8px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 16px; }
-    .top nav a:hover::before { content: none; }
-  }
-
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas: "copy art" "cmd art";
-    gap: 0 48px;
-    padding-top: 56px;
-    align-items: center;
-  }
-  .hero > * { min-width: 0; }
-  .hero-copy { grid-area: copy; }
-  .hero-art { grid-area: art; }
-  .hero-cmd { grid-area: cmd; margin-top: 30px; }
-  .hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: 0.95; }
-  .nowrap { white-space: nowrap; }
-  .hero .lede { font-size: 21px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "art" "cmd"; padding-top: 28px; }
-    .hero-art { margin-top: 36px; aspect-ratio: 4 / 3; }
-    .hero-art :global(.hero-logo) { width: 46%; }
-  }
-  @media (max-width: 560px) {
-    .hero h1 { font-size: clamp(38px, 11vw, 52px); }
-    .hero .lede { font-size: 18px; }
-    .cta { gap: 12px; }
-    .cta .btn { flex: 1 1 auto; justify-content: center; }
-  }
-
-  /* The wallpaper, recreated: vertical barcode stripes behind the pixel logo */
-  .hero-art {
-    position: relative;
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    border: 2px solid var(--line);
-    border-radius: var(--radius);
-    background: #0a0808;
-    overflow: hidden;
-  }
-  .stripes {
-    position: absolute;
-    inset: 0;
+  /* A soft wash of the accent behind the top of the page */
+  .glow {
+    position: absolute; inset: 0 0 auto 0; height: 900px; pointer-events: none; z-index: -1;
     background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 9px, rgba(255,255,255,0.03) 9px 10px, transparent 10px 17px, rgba(255,255,255,0.06) 17px 20px, transparent 20px 31px),
-      radial-gradient(ellipse at center, transparent 30%, #0a0808 78%);
-    mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+      radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+      radial-gradient(40% 30% at 80% 10%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%);
   }
-  .hero-art :global(.hero-logo) { position: relative; width: 62%; height: auto; filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 25%, transparent)); }
-  .hint { position: absolute; bottom: 16px; font: 400 15px/1 var(--display); color: var(--faint); text-transform: uppercase; animation: blink 2.2s steps(1) infinite; }
 
-  .h-touch { display: none; }
-  @media (hover: none) { .h-mouse, .egg { display: none; } .h-touch { display: inline; } }
+  .top { position: sticky; top: 0; z-index: 50; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--line); }
+  .top-in { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 600 17px/1 var(--sans); letter-spacing: -0.02em; text-decoration: none; }
+  .top nav { display: flex; gap: 26px; margin-left: auto; font-size: 14px; }
+  .top nav a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .top nav a:hover { color: var(--text); }
+  @media (max-width: 820px) { .top nav { display: none; } .top .btn { margin-left: auto; } }
 
-  /* Ticker */
-  .ticker { margin-top: 72px; border-block: 2px solid var(--line); background: var(--panel); overflow: hidden; }
-  .ticker-track { display: flex; width: max-content; animation: tick 38s steps(380) infinite; }
-  .ticker span { padding: 14px 0 12px; font: 400 18px/1 var(--display); text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-  .ticker i { font-style: normal; color: var(--accent); margin: 0 28px; }
-  @keyframes tick { to { transform: translateX(-50%); } }
-  .shot-hero { margin-top: 56px; }
-
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 48px; }
-  @media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-  .card { padding: 28px; transition: border-color 0.15s steps(2); }
-  .card:hover { border-color: var(--accent-deep); }
-  .card-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-  .keys { display: flex; flex-wrap: wrap; gap: 6px; }
-  .num { font: 400 22px/1 var(--display); color: var(--faint); }
-  .card:hover .num { color: var(--accent); }
-  .card h3 { font-size: 30px; margin: 22px 0 10px; }
-  .card p:last-child { color: var(--muted); }
-
-  .gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; margin-top: 48px; align-items: start; }
-  .gallery :global(.tall img) { max-height: 440px; object-fit: cover; object-position: top; }
-  @media (max-width: 900px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
-  .keylist { padding: 24px; }
-  .keylist-head { font: 400 18px/1 var(--display); text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
-  .keylist dl { margin: 0; display: grid; gap: 16px; }
-  .keylist dt { display: flex; gap: 5px; margin-bottom: 6px; }
-  .keylist dd { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.4; }
-  .note { margin-top: 26px; color: var(--muted); font-size: 18px; }
-  .note a, .path ol a, .small a, .foot a { color: var(--text); text-decoration: underline dotted var(--accent) 2px; text-underline-offset: 4px; }
-  .note a:hover, .path ol a:hover { color: var(--accent); }
-  code { color: var(--text); white-space: nowrap; background: var(--panel-2); padding: 0 6px; border-radius: 5px; }
-
-  .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
-  .swatch {
+  .hero { padding-top: 110px; display: flex; flex-direction: column; align-items: center; }
+  .pill {
     display: inline-flex; align-items: center; gap: 10px;
-    padding: 9px 14px 9px 10px;
-    background: var(--panel); color: var(--muted);
-    border: 2px solid var(--line); border-radius: 10px;
-    font: 400 17px/1 var(--display); cursor: pointer;
-    transition: transform 0.1s steps(2), border-color 0.1s steps(2), color 0.1s steps(2);
+    padding: 7px 14px 7px 10px; border: 1px solid var(--line-2); border-radius: 999px;
+    background: var(--panel); color: var(--muted); font-size: 14px; text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
   }
-  .swatch span { width: 16px; height: 16px; background: var(--c); box-shadow: inset -4px -4px 0 rgba(0,0,0,0.28), inset 4px 4px 0 rgba(255,255,255,0.22); }
-  .swatch:hover { color: var(--text); transform: translateY(-4px); }
+  .pill:hover { border-color: var(--accent-line); color: var(--text); }
+  .pill :global(svg) { width: 14px; height: 14px; flex: none; }
+  .pill { white-space: nowrap; max-width: 100%; }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .pill [data-v="tag"] { color: var(--text); font-weight: 500; }
+  .pill-sep { width: 1px; height: 14px; background: var(--line-2); }
+  .hero h1 { margin-top: 30px; font-size: clamp(48px, 8.4vw, 104px); letter-spacing: -0.05em; line-height: 0.98;
+    background: linear-gradient(180deg, #fff 30%, #a1a1aa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero .lede { font-size: clamp(17px, 1.6vw, 21px); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; justify-content: center; }
+  .hero-cmd { margin-top: 30px; width: min(100%, 620px); text-align: left; }
+  .hero-shot { margin-top: 80px; }
+  @media (max-width: 560px) {
+    .hero { padding-top: 64px; }
+    .pill { font-size: 12px; }
+    .pill-sep, .pill :global(svg) { display: none; }
+    .cta .btn { flex: 1 1 auto; justify-content: center; }
+    .hero-shot { margin-top: 52px; }
+  }
+
+  .split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 64px; align-items: center; }
+  .split + :global(.wide-shot) { margin-top: 64px; }
+  @media (max-width: 900px) { .split { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+  .points { list-style: none; padding: 0; margin: 34px 0 0; display: grid; gap: 18px; }
+  .points li { display: grid; gap: 2px; padding-left: 18px; border-left: 2px solid var(--accent-line); }
+  .points b { font-weight: 600; }
+  .points span { color: var(--muted); }
+
+  .duo { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 56px; }
+  .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 48px; }
+  .mini { display: grid; gap: 6px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+  .mini b { font-weight: 600; }
+  .mini span { color: var(--muted); font-size: 16px; }
+  @media (max-width: 900px) { .duo, .trio { grid-template-columns: minmax(0, 1fr); } }
+
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
+  @media (max-width: 760px) { .cards { grid-template-columns: minmax(0, 1fr); } }
+  .card { padding: 28px; transition: border-color 0.25s, transform 0.25s, background 0.25s; }
+  .card:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+  .keys { display: flex; gap: 6px; }
+  .card h3 { font-size: 22px; letter-spacing: -0.02em; margin: 22px 0 8px; }
+  .card p { color: var(--muted); font-size: 16px; }
+
+  .gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 28px; margin-top: 56px; align-items: start; }
+  .side { display: grid; gap: 28px; }
+  .gallery :global(.tall img) { max-height: 360px; object-fit: cover; object-position: top; }
+  @media (max-width: 900px) { .gallery { grid-template-columns: minmax(0, 1fr); } }
+  .keylist { padding: 22px 24px; }
+  .keylist dl { margin: 0; display: grid; gap: 12px; }
+  .keylist dl > div { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .keylist dt { display: flex; gap: 4px; }
+  .keylist dd { margin: 0; color: var(--muted); font-size: 14px; text-align: right; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 40px; }
+  .swatch {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 10px;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-radius: 999px;
+    font: 500 14px/1 var(--sans); cursor: pointer; transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .swatch span { width: 14px; height: 14px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c) 60%, transparent); }
+  .swatch:hover { color: var(--text); background: var(--panel-2); }
   .swatch[aria-checked="true"] { border-color: var(--c); color: var(--text); }
-  .term { margin: 22px 0 26px; padding: 22px 24px; font: 400 18px/1.8 var(--body); overflow-x: auto; }
+  .term { margin: 28px auto 40px; max-width: 640px; padding: 20px 24px; font-size: 14px; line-height: 1.9; overflow-x: auto; color: var(--text); }
   .term .p { color: var(--accent); }
   .term .c { color: var(--faint); }
-  .term .cursor { height: 1em; }
 
-  .included { list-style: none; padding: 0; margin: 40px 0 0; }
-  .included li {
-    display: grid; grid-template-columns: minmax(180px, 300px) 1fr; gap: 24px;
-    padding: 16px 12px; border-bottom: 2px dashed var(--line);
-    transition: background 0.1s steps(2);
-  }
-  .included li:hover { background: var(--panel); }
-  .included li:hover b::before { content: "▶ "; color: var(--accent); }
-  .included b { font: 400 22px/1.2 var(--display); }
-  .included span { color: var(--muted); }
-  @media (max-width: 640px) { .included li { grid-template-columns: 1fr; gap: 4px; } }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+  .two .term { margin: 0; max-width: none; }
+  .included { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .included li { display: grid; gap: 2px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .included b { font-weight: 600; }
+  .included span { color: var(--muted); font-size: 15px; }
 
-  .hw { display: grid; gap: 16px; margin-top: 40px; }
-  .hw-row { display: grid; grid-template-columns: 280px 1fr auto; gap: 20px; align-items: center; padding: 18px 22px; }
-  .hw-row em { font-style: normal; font-size: 17px; color: var(--muted); }
-  .hw-row em.ok { color: var(--text); }
-  .hw-row em.ok::before { content: "■ "; color: var(--accent); }
-  @media (max-width: 760px) { .hw-row { grid-template-columns: 1fr; gap: 6px; } }
+  .hw { display: grid; gap: 12px; }
+  .hw-row { display: grid; gap: 6px; padding: 18px 20px; }
+  .hw-row code { justify-self: start; }
+  .hw-row span { font-weight: 600; }
+  .hw-row em { font-style: normal; font-size: 14px; color: var(--muted); }
+  .hw-row em.ok::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: 1px; }
 
-  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-top: 44px; }
+  .paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 56px; }
   @media (max-width: 900px) { .paths { grid-template-columns: minmax(0, 1fr); } }
   .path { padding: 32px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .path > * { min-width: 0; }
-  .path h3 { font-size: 34px; }
+  .path h3 { font-size: 26px; letter-spacing: -0.025em; }
   .path > p { color: var(--muted); }
-  .path-tag { font: 400 16px/1 var(--display); text-transform: uppercase; color: var(--accent); }
-  .path ol { margin: 4px 0 0; padding-left: 22px; color: var(--muted); display: grid; gap: 8px; }
-  .path .cta { margin-top: auto; padding-top: 12px; }
-  .small { font-size: 16px; color: var(--muted); }
+  .path-tag { font: 500 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .path ol { margin: 4px 0 0; padding-left: 20px; color: var(--muted); display: grid; gap: 8px; }
+  .path .cta { justify-content: flex-start; margin-top: auto; padding-top: 10px; }
+  .small { font-size: 14px; color: var(--faint); }
+  .release { line-height: 1.7; }
+  .release b { color: var(--text); font-weight: 500; }
+  .note { margin-top: 18px; color: var(--muted); font-size: 15px; }
+  .note a, .path ol a, .small a, .foot a { color: var(--text); text-decoration: underline; text-decoration-color: var(--accent-line); text-underline-offset: 3px; }
+  .note a:hover, .path ol a:hover, .small a:hover { text-decoration-color: var(--accent); }
 
-  .foot { margin-top: 140px; padding: 32px 0 56px; border-top: 2px dashed var(--line); display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
-  .foot-brand { display: flex; align-items: center; gap: 12px; font: 400 22px/1 var(--display); }
-  .foot nav { display: flex; gap: 22px; font: 400 18px/1 var(--display); }
+  .closing { padding: 160px 0 0; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .closing h2 { font-size: clamp(36px, 5vw, 60px); }
+  .closing .cta { margin-top: 6px; }
+
+  .foot { margin-top: 140px; padding: 28px 0 48px; border-top: 1px solid var(--line); display: grid; gap: 18px; }
+  .foot-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .foot-brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .foot nav { display: flex; gap: 22px; font-size: 14px; flex-wrap: wrap; }
   .foot nav a { color: var(--muted); text-decoration: none; }
-  .foot nav a:hover { color: var(--accent); }
-  .foot > p { grid-column: 1 / -1; max-width: 86ch; }
-  @media (max-width: 640px) {
-    .ticker { margin-top: 48px; }
-    .shot-hero { margin-top: 36px; }
-    .card, .path { padding: 22px; }
-    .card h3 { font-size: 26px; }
-    .path h3 { font-size: 28px; }
-    .term { font-size: 15px; padding: 18px; }
-    .swatch { padding: 8px 12px 8px 9px; font-size: 16px; }
-    .foot { grid-template-columns: 1fr; margin-top: 96px; }
-    .foot nav { flex-wrap: wrap; }
-    .note { font-size: 17px; }
-  }
-  .faint { color: var(--faint); font-family: var(--body); font-size: 16px; }
+  .foot nav a:hover { color: var(--text); }
+  .faint { color: var(--faint); font-size: 14px; }
+  .ver { text-decoration: none !important; font-weight: 400; }
+  .foot > p { max-width: 90ch; }
 </style>

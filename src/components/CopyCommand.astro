@@ -27,20 +27,20 @@ const { command, label } = Astro.props;
 </script>
 
 <style>
-  .copy-label { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .copy-label { font-size: 13px; color: var(--faint); margin-bottom: 8px; }
   .copy-box {
     display: flex; align-items: center; gap: 12px;
     padding: 6px 6px 6px 16px;
-    background: var(--panel); border: 2px solid var(--line); border-radius: var(--radius);
-    font-size: 14px;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line); border-radius: 12px;
+    font-size: 13px;
   }
-  .copy-p { color: var(--accent); font-family: var(--body); }
-  code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding: 6px 0; }
+  .copy-p { color: var(--accent); font-family: var(--mono); }
+  code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding: 6px 0; background: none; border: 0; color: var(--muted); }
   button {
-    flex: none; padding: 8px 14px;
+    flex: none; height: 32px; padding: 0 14px;
     background: var(--panel-2); color: var(--text);
-    border: 2px solid var(--line); border-radius: var(--radius);
-    font: 400 16px/1 var(--display); cursor: pointer; transition: border-color 0.15s;
+    border: 1px solid var(--line-2); border-radius: 8px;
+    font: 500 13px/1 var(--sans); cursor: pointer; transition: background 0.2s;
   }
-  button:hover { border-color: var(--accent); }
+  button:hover { background: rgba(255, 255, 255, 0.1); }
 </style>

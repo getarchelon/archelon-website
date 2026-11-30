@@ -3,9 +3,8 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Not found · Archy47">
-  <div class="edge"></div>
-  <main class="wrap nf">
-    <p class="tab"><b>404</b>File not found</p>
+  <main class="wrap nf center">
+    <p class="eyebrow">404</p>
     <h1>This page was never here.</h1>
     <p class="lede">The address may be old, or mistyped.</p>
     <p><a class="btn primary" href="/">Back to Archy47</a></p>
@@ -13,6 +12,6 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-  .nf { padding: 140px 0; display: grid; gap: 24px; }
+  .nf { padding: 160px 0; display: grid; gap: 20px; justify-items: center; }
   .nf h1 { font-size: clamp(36px, 6vw, 64px); }
 </style>

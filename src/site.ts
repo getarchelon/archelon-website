@@ -6,11 +6,11 @@ export const ISO_REPO = `${GITHUB}/archy47-iso`;
 export const USB_MAKER = `${ISO_REPO}/blob/main/usb-maker/README.md`;
 export const INSTALL_CMD = `curl -fsSL https://raw.githubusercontent.com/${ORG}/archy47/main/get.sh | sh`;
 
-// The accent colours archy47-theme ships with (system/usr/local/bin/archy47-theme), after
-// the default: the rose the mono-signature wallpaper gives the desktop.
+// The accent colours archy47-theme ships with (system/usr/local/bin/archy47-theme), the
+// stock one (crimson) first.
 export const THEMES = [
-  { id: "signature", name: "Signature", hex: "#ffb3b6" },
   { id: "crimson", name: "Crimson", hex: "#e11d48" },
+  { id: "signature", name: "Signature", hex: "#ffb3b6" },
   { id: "ember", name: "Ember", hex: "#f97316" },
   { id: "amber", name: "Amber", hex: "#f59e0b" },
   { id: "forest", name: "Forest", hex: "#22c55e" },

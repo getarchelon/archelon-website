@@ -1,197 +1,158 @@
-/* Archy47, as the desktop looks today (archy47-style pixel + the mono-signature wallpaper):
-   warm near-black, a rose accent, IBM 3270 and Terminus pixel fonts, 12px corners, and the
-   white pixel "A" over vertical barcode stripes. Everything follows one accent (--accent),
-   like archy47-theme. Fonts: public/fonts (licences in LICENSES.txt). */
-@font-face {
-  font-family: "Pixel Display";
-  src: url("/fonts/pixel-display.woff") format("woff");
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pixel Body";
-  src: url("/fonts/pixel-body.woff") format("woff");
-  font-display: swap;
-}
-@font-face {
-  font-family: "Pixel Body";
-  src: url("/fonts/pixel-body-bold.woff") format("woff");
-  font-weight: 700;
-  font-display: swap;
-}
+/* Archy47: quiet and minimal, like the desktop's stock look. Near-black, one accent
+   (--accent, which the theme picker changes, like archy47-theme), Inter for words,
+   JetBrains Mono for keys and commands. Fonts are self-hosted (@fontsource). */
 
 :root {
-  --accent: #ffb3b6;
-  --accent-deep: color-mix(in srgb, var(--accent) 38%, #1a1111);
-  --gold: #e6c08d;
-  --bg: #0d0909;
-  --panel: #171010;
-  --panel-2: #241a1b;
-  --line: #3a2c2d;
-  --text: #f0dede;
-  --muted: #cdb7b8;
-  --faint: #8f7b7c;
-  --radius: 12px;
-  --px: 4px; /* one "pixel" of the pixel-art details */
-  --display: "Pixel Display", ui-monospace, monospace;
-  --body: "Pixel Body", ui-monospace, monospace;
-  --wide: 1180px;
+  --accent: #e11d48;
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+  --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
+  --bg: #09090b;
+  --bg-2: #0e0e11;
+  --panel: rgba(255, 255, 255, 0.028);
+  --panel-2: rgba(255, 255, 255, 0.055);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-2: rgba(255, 255, 255, 0.14);
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --radius: 14px;
+  --sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --wide: 1160px;
   color-scheme: dark;
 }
 
-*,
-*::before,
-*::after { box-sizing: border-box; }
-
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 19px/1.55 var(--body);
-  -webkit-font-smoothing: none;
-  font-smooth: never;
+  font: 400 17px/1.6 var(--sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img { max-width: 100%; height: auto; display: block; }
 figure { margin: 0; }
 a { color: inherit; }
-::selection { background: var(--accent); color: var(--bg); }
-:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 400; line-height: 1; letter-spacing: 0; }
+h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; text-wrap: balance; }
 p { margin: 0; }
-code, kbd { font-family: var(--body); }
+code, kbd, pre { font-family: var(--mono); }
 
 .wrap { width: min(100% - 48px, var(--wide)); margin-inline: auto; }
-html, body { overflow-x: clip; }
-@media (max-width: 560px) {
-  body { font-size: 17px; }
-  .wrap { width: calc(100% - 32px); }
-  .section { padding-top: 84px; }
-  .section h2 { font-size: clamp(30px, 8.6vw, 40px); }
-  .lede { font-size: 18px; }
-  .lock::after { --l: 14px; }
-  .lock:hover::after { inset: -6px; }
-  .btn { padding: 12px 16px; font-size: 18px; }
-  kbd { font-size: 0.8em; }
-}
-
-/* The accent hairline on the top edge, drawn in pixels */
-.edge {
-  height: var(--px);
-  background: repeating-linear-gradient(90deg, var(--accent) 0 12px, transparent 12px 16px);
-}
-
-/* Blinking block cursor */
-.cursor { display: inline-block; width: 0.55em; height: 0.82em; margin-left: 0.08em; background: var(--accent); vertical-align: -0.04em; animation: blink 1.06s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
+@media (max-width: 560px) { .wrap { width: calc(100% - 32px); } }
 
 kbd {
-  display: inline-block;
-  padding: 0 8px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
+  display: inline-flex;
+  align-items: center;
+  min-width: 1.9em;
+  justify-content: center;
+  padding: 1px 7px;
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
   border-radius: 6px;
   background: var(--panel-2);
-  font-size: 0.85em;
-  line-height: 1.5;
+  font-size: 0.78em;
+  line-height: 1.6;
+  color: var(--text);
   white-space: nowrap;
 }
 
-/* Buttons: chunky, lift on hover with a hard pixel shadow, press down on click */
+code {
+  font-size: 0.88em;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Buttons */
 .btn {
-  --shadow: var(--accent-deep);
-  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 20px;
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
+  gap: 9px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
   background: var(--panel);
   color: var(--text);
-  font: 400 19px/1 var(--display);
+  font: 500 15px/1 var(--sans);
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 0 0 var(--shadow);
-  transition: transform 0.12s steps(2), box-shadow 0.12s steps(2), border-color 0.12s steps(2);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
-.btn:hover { transform: translate(-4px, -4px); box-shadow: 4px 4px 0 var(--shadow); border-color: var(--accent); }
-.btn:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--shadow); transition-duration: 0.04s; }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); --shadow: var(--text); }
-.btn svg { width: 18px; height: 18px; flex: none; shape-rendering: crispEdges; }
-/* A pixel arrow slides in on hover */
-.btn .arrow { width: 0; overflow: hidden; transition: width 0.12s steps(3); }
-.btn:hover .arrow { width: 14px; }
+.btn:hover { background: var(--panel-2); border-color: rgba(255, 255, 255, 0.24); transform: translateY(-1px); }
+.btn.primary {
+  background: var(--text);
+  border-color: var(--text);
+  color: #09090b;
+  box-shadow: 0 8px 30px -8px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+.btn.primary:hover { background: #fff; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.small { height: 36px; padding: 0 14px; font-size: 14px; }
 
-/* Section heads: a file tab with a number */
-.section { padding: 120px 0 0; }
-.tab {
-  display: flex;
+/* Sections */
+.section { padding: 140px 0 0; }
+.eyebrow {
+  display: inline-flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-  font: 400 16px/1 var(--display);
+  gap: 8px;
+  margin-bottom: 18px;
+  font: 500 13px/1 var(--sans);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
 }
-.tab b { padding: 4px 8px 3px; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 400; white-space: nowrap; flex: none; }
-.tab::after {
-  content: "";
-  flex: 1;
-  height: var(--px);
-  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px);
+.section h2 { font-size: clamp(34px, 4.6vw, 56px); max-width: 18ch; }
+.lede { margin-top: 18px; max-width: 58ch; color: var(--muted); font-size: 19px; line-height: 1.6; }
+.center { text-align: center; }
+.center h2, .center .lede { margin-inline: auto; }
+@media (max-width: 560px) {
+  .section { padding-top: 96px; }
+  .lede { font-size: 17px; }
 }
-.section h2 { font-size: clamp(36px, 5.2vw, 60px); max-width: 20ch; text-wrap: balance; }
-.lede { margin-top: 18px; max-width: 60ch; color: var(--muted); font-size: 20px; }
 
-/* Panels, with pixel corner brackets that snap in on hover (a target lock) */
+/* Panels */
 .panel {
   position: relative;
-  background: var(--panel);
-  border: 2px solid var(--line);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.lock::after {
-  --b: var(--accent);
-  --l: 18px; /* bracket arm */
-  --t: var(--px);
-  content: "";
-  position: absolute;
-  inset: -14px;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    linear-gradient(var(--b) 0 0) top left / var(--l) var(--t),
-    linear-gradient(var(--b) 0 0) top left / var(--t) var(--l),
-    linear-gradient(var(--b) 0 0) top right / var(--l) var(--t),
-    linear-gradient(var(--b) 0 0) top right / var(--t) var(--l),
-    linear-gradient(var(--b) 0 0) bottom left / var(--l) var(--t),
-    linear-gradient(var(--b) 0 0) bottom left / var(--t) var(--l),
-    linear-gradient(var(--b) 0 0) bottom right / var(--l) var(--t),
-    linear-gradient(var(--b) 0 0) bottom right / var(--t) var(--l);
-  background-repeat: no-repeat;
-  transition: inset 0.18s steps(3), opacity 0.18s steps(3);
-}
-.lock:hover::after { inset: -8px; opacity: 1; }
 
-.shot {
+/* Screenshots, framed like a window, with a soft accent glow */
+.shot { position: relative; }
+.shot .frame {
   position: relative;
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: 16px;
   overflow: hidden;
-  background: var(--panel);
+  border: 1px solid var(--line-2);
+  background: #000;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.5),
+    0 30px 80px -20px rgba(0, 0, 0, 0.8),
+    0 0 120px -40px color-mix(in srgb, var(--accent) 45%, transparent);
 }
 .shot img { width: 100%; }
-figcaption {
-  padding: 12px 16px;
-  border-top: 2px solid var(--line);
-  font: 400 16px/1.4 var(--body);
-  color: var(--muted);
-}
+.shot figcaption { margin-top: 14px; font-size: 14px; color: var(--faint); text-align: center; }
+
+/* Fade in as you scroll (only with JS; without it everything just shows) */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js .reveal.in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
 }
