@@ -96,7 +96,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       <div class="turtle-slot" data-turtle-slot></div>
       <a class="pill reveal" href={RELEASE.url}>
         <span class="dot"></span><span data-v="tag">v{RELEASE.version}</span>
-        <span class="pill-sep"></span>Archy47 is now Archelon
+        <span class="pill-sep"></span><span class="alpha-tag">Alpha</span> Early, and moving fast
         <Fragment set:html={icon.arrow} />
       </a>
       <h1 data-pixel-in>The agentic<br />Arch Linux.</h1>
@@ -257,6 +257,12 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         <p class="eyebrow">Install</p>
         <h2>Ready when you are.</h2>
       </div>
+      <p class="alpha-note reveal">
+        <span class="alpha-tag">Alpha</span>
+        Archelon is early software. It runs daily on real laptops, but expect rough edges and
+        changes between releases: keep a backup of anything you can't lose, and{" "}
+        <a href={`${REPO}/issues`}>tell us</a> what breaks.
+      </p>
       <div class="paths">
         <article class="panel path reveal">
           <p class="path-tag">Recommended</p>
@@ -408,6 +414,18 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
   .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
   .pill [data-v="tag"] { color: var(--text); font-weight: 500; }
   .pill-sep { width: 1px; height: 14px; background: var(--line-2); }
+  .alpha-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 0.78em; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent);
+    background: var(--accent-soft); border: 1px solid var(--accent-line);
+  }
+  .alpha-note {
+    max-width: 62ch; margin: 22px auto 0; padding: 12px 16px; border-radius: 12px;
+    border: 1px solid var(--accent-line); background: var(--accent-soft);
+    color: var(--muted); font-size: 15px; line-height: 1.55; text-align: left;
+  }
+  .alpha-note .alpha-tag { margin-right: 6px; }
+  .alpha-note a { color: var(--text); }
   .hero h1 { margin-top: 30px; font-size: clamp(48px, 8.4vw, 104px); letter-spacing: -0.05em; line-height: 0.98;
     background: linear-gradient(180deg, #fff 30%, #a1a1aa); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero .lede { font-size: clamp(17px, 1.6vw, 21px); }
