@@ -33,7 +33,7 @@ const ringPoints = [
 ];
 
 const searchPoints = [
-  ["Everything at once", "Apps, open windows, files, settings and Archy47's own actions, ranked as you type."],
+  ["Everything at once", "Apps, open windows, files, settings and Archelon's own actions, ranked as you type."],
   ["Answers, instantly", "Sums, units, currencies, colours and dates, right in the list. Enter copies."],
   ["Browse by use", "Type apps and everything installed is grouped by what it's for. Drill in, or ask the pilot."],
 ];
@@ -48,7 +48,7 @@ const keys = [
 ];
 
 const included = [
-  ["Hyprland + Archy47 Shell", "Tiling, the bar, search, notifications, lock screen, desktop widgets"],
+  ["Hyprland + Archelon Shell", "Tiling, the bar, search, notifications, lock screen, desktop widgets"],
   ["Ghostty", "The terminal, themed to match"],
   ["Google Chrome", "The default browser (Firefox where Chrome can't go)"],
   ["COSMIC Files + Geary", "A fast file manager with thumbnails, and email"],
@@ -66,9 +66,9 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
 
   <header class="top">
     <div class="wrap top-in">
-      <a class="brand" href="/" aria-label="Archy47 home">
+      <a class="brand" href="/" aria-label="Archelon home">
         <PixelLogo size={24} interactive={false} />
-        <span>Archy47</span>
+        <span>Archelon</span>
       </a>
       <nav aria-label="Sections">
         <a href="#ring">Super ring</a>
@@ -94,7 +94,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         it for you, with every root change behind a password prompt you approve.
       </p>
       <div class="cta reveal">
-        <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archy47</a>
+        <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archelon</a>
         <a class="btn" href={REPO}><Fragment set:html={icon.github} />View source</a>
       </div>
       <div class="hero-cmd reveal">
@@ -103,7 +103,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
     </section>
 
     <section class="wrap hero-shot">
-      <Shot src={desktop} alt="The Archy47 desktop: a flat bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
+      <Shot src={desktop} alt="The Archelon desktop: a flat bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
     </section>
 
     <section id="ring" class="section wrap">
@@ -127,7 +127,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       <div class="center reveal">
         <p class="eyebrow">Super + Space</p>
         <h2>One search for everything.</h2>
-        <p class="lede">Built from scratch for Archy47: apps, windows, files, settings and answers in one place. Anything it can't find, the pilot can do.</p>
+        <p class="lede">Built from scratch for Archelon: apps, windows, files, settings and answers in one place. Anything it can't find, the pilot can do.</p>
       </div>
       <div class="duo">
         <Shot src={spotlightApps} alt="The search browsing installed apps grouped by use" caption="Type “apps” to browse everything installed, grouped by use." sizes="(max-width: 900px) 100vw, 570px" />
@@ -142,7 +142,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       <div class="center reveal">
         <p class="eyebrow">Agents</p>
         <h2>Built around the assistants you already use.</h2>
-        <p class="lede">Sign in with your own accounts. Claude Code and Codex get Archy47's guide to the system, so they know where every setting lives and how to check their work.</p>
+        <p class="lede">Sign in with your own accounts. Claude Code and Codex get Archelon's guide to the system, so they know where every setting lives and how to check their work.</p>
       </div>
       <div class="cards">
         {agents.map((a) => (
@@ -189,9 +189,9 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
           </button>
         ))}
       </div>
-      <pre class="panel term reveal"><span class="p">$</span> archy47-theme ocean       <span class="c"># or any preset</span>
-<span class="p">$</span> archy47-theme '#3b82f6'   <span class="c"># any colour</span>
-<span class="p">$</span> archy47-theme wallpaper   <span class="c"># colours from your wallpaper</span></pre>
+      <pre class="panel term reveal"><span class="p">$</span> archelon-theme ocean       <span class="c"># or any preset</span>
+<span class="p">$</span> archelon-theme '#3b82f6'   <span class="c"># any colour</span>
+<span class="p">$</span> archelon-theme wallpaper   <span class="c"># colours from your wallpaper</span></pre>
       <Shot src={themes} alt="The same desktop in four themes: crimson, ember, violet and ocean" caption="40 wallpapers, each one a theme." />
     </section>
 
@@ -234,7 +234,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
           <h3>From a USB stick</h3>
           <p>No internet needed: every package is on the stick, so it installs at the speed of the disk.</p>
           <ol>
-            <li>Get <a href={USB_MAKER}>Archy47 USB Maker</a> for Windows, macOS or Linux. It downloads, checks and writes the stick.</li>
+            <li>Get <a href={USB_MAKER}>Archelon USB Maker</a> for Windows, macOS or Linux. It downloads, checks and writes the stick.</li>
             <li>Start the computer from the stick (UEFI; Secure Boot off with an NVIDIA GPU).</li>
             <li>Pick the disk, keyboard, time zone, user and password.</li>
           </ol>
@@ -243,7 +243,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
             <a class="btn" href={ISO_REPO}>About the image</a>
           </div>
           <p class="small release">
-            Archy47 <b data-v="version">{RELEASE.version}</b> · <span data-v="date">{day(RELEASE.date)}</span> ·{" "}
+            Archelon <b data-v="version">{RELEASE.version}</b> · <span data-v="date">{day(RELEASE.date)}</span> ·{" "}
             <a data-v="notes" href={RELEASE.url}>release notes</a> · <a data-v="image" href={imageHref}>{imageText}</a>
           </p>
         </article>
@@ -262,11 +262,11 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         <div class="reveal">
           <p class="eyebrow">Updates</p>
           <h2>Fixes come to you.</h2>
-          <p class="lede"><code>archy47-update</code>, or Software updates in Settings, pulls the newest Archy47, runs <code>pacman -Syu</code> and applies small numbered fixes, keeping your own edits.</p>
+          <p class="lede"><code>archelon-update</code>, or Software updates in Settings, pulls the newest Archelon, runs <code>pacman -Syu</code> and applies small numbered fixes, keeping your own edits.</p>
         </div>
         <div class="reveal">
-          <pre class="panel term"><span class="p">$</span> archy47-update --dry-run  <span class="c"># what would change</span>
-<span class="p">$</span> archy47-update            <span class="c"># Archy47, packages, fixes</span></pre>
+          <pre class="panel term"><span class="p">$</span> archelon-update --dry-run  <span class="c"># what would change</span>
+<span class="p">$</span> archelon-update            <span class="c"># Archelon, packages, fixes</span></pre>
           <p class="note">Releases are numbered (<a data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a> now), and every one gets a USB image. <a href={`${REPO}/releases`}>All releases</a></p>
         </div>
       </div>
@@ -276,7 +276,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       <PixelLogo size={56} interactive={false} />
       <h2>Make it yours.</h2>
       <div class="cta">
-        <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archy47</a>
+        <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archelon</a>
         <a class="btn" href={REPO}><Fragment set:html={icon.github} />Star on GitHub</a>
       </div>
     </section>
@@ -286,7 +286,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
     <div class="foot-row">
       <div class="foot-brand">
         <PixelLogo size={18} interactive={false} />
-        <span>Archy47</span>
+        <span>Archelon</span>
         <a class="faint ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a>
       </div>
       <nav aria-label="Links">
@@ -297,9 +297,9 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       </nav>
     </div>
     <p class="faint small">
-      MIT licensed. Archy47 builds on Arch Linux, Hyprland and DankMaterialShell, which are separate
-      projects. It isn't affiliated with any laptop maker, or with or endorsed by IO Interactive or
-      the Hitman series.
+      MIT licensed. Archelon builds on Arch Linux, Hyprland and DankMaterialShell, which are separate
+      projects. It isn't affiliated with any laptop maker. Named after Archelon, one of the largest
+      sea turtles that ever lived.
     </p>
   </footer>
 </Base>
@@ -309,12 +309,12 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
   // USB image, so the page never lags a release.
   type Rel = { tag_name: string; published_at: string; html_url: string };
   const get = (repo: string): Promise<Rel | null> =>
-    fetch(`https://api.github.com/repos/archylab/${repo}/releases/latest`)
+    fetch(`https://api.github.com/repos/getarchelon/${repo}/releases/latest`)
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
   const set = (k: string, f: (el: HTMLElement) => void) =>
     document.querySelectorAll<HTMLElement>(`[data-v="${k}"]`).forEach(f);
-  Promise.all([get("archy47"), get("archy47-iso")]).then(([rel, img]) => {
+  Promise.all([get("archelon-linux"), get("archelon-iso")]).then(([rel, img]) => {
     if (rel) {
       const v = rel.tag_name.replace(/^v/, "");
       set("tag", (el) => { el.textContent = `v${v}`; if (el instanceof HTMLAnchorElement) el.href = rel.html_url; });
@@ -329,20 +329,20 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
     }
   });
 
-  // Accent picker: sets --accent for the page and remembers it, like archy47-theme.
+  // Accent picker: sets --accent for the page and remembers it, like archelon-theme.
   const root = document.documentElement;
   const swatches = [...document.querySelectorAll<HTMLButtonElement>(".swatch")];
   const mark = (hex: string) =>
     swatches.forEach((s) => s.setAttribute("aria-checked", String(s.dataset.hex?.toLowerCase() === hex.toLowerCase())));
   let saved: string | null = null;
-  try { saved = localStorage.getItem("archy47-accent-v3"); } catch {}
+  try { saved = localStorage.getItem("archelon-accent-v3"); } catch {}
   if (saved) mark(saved);
   swatches.forEach((s) =>
     s.addEventListener("click", () => {
       const hex = s.dataset.hex!;
       root.style.setProperty("--accent", hex);
       mark(hex);
-      try { localStorage.setItem("archy47-accent-v3", hex); } catch {}
+      try { localStorage.setItem("archelon-accent-v3", hex); } catch {}
     }),
   );
 </script>

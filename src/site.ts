@@ -1,12 +1,12 @@
-// Everything that names where Archy47 lives. Moving the repos means editing this file.
-export const ORG = "archylab";
+// Everything that names where Archelon lives. Moving the repos means editing this file.
+export const ORG = "getarchelon";
 export const GITHUB = `https://github.com/${ORG}`;
-export const REPO = `${GITHUB}/archy47`;
-export const ISO_REPO = `${GITHUB}/archy47-iso`;
+export const REPO = `${GITHUB}/archelon-linux`;
+export const ISO_REPO = `${GITHUB}/archelon-iso`;
 export const USB_MAKER = `${ISO_REPO}/blob/main/usb-maker/README.md`;
-export const INSTALL_CMD = `curl -fsSL https://raw.githubusercontent.com/${ORG}/archy47/main/get.sh | sh`;
+export const INSTALL_CMD = `curl -fsSL https://raw.githubusercontent.com/${ORG}/archelon-linux/main/get.sh | sh`;
 
-// The accent colours archy47-theme ships with (system/usr/local/bin/archy47-theme), the
+// The accent colours archelon-theme ships with (system/usr/local/bin/archelon-theme), the
 // stock one (crimson) first.
 export const THEMES = [
   { id: "crimson", name: "Crimson", hex: "#e11d48" },
@@ -30,7 +30,7 @@ export type Release = { tag: string; version: string; date: string; url: string 
 async function latest(repo: string): Promise<Release | null> {
   try {
     const r = await fetch(`https://api.github.com/repos/${ORG}/${repo}/releases/latest`, {
-      headers: { Accept: "application/vnd.github+json", "User-Agent": "archy47-website" },
+      headers: { Accept: "application/vnd.github+json", "User-Agent": "archelon-website" },
     });
     if (!r.ok) return null;
     const j = await r.json();
@@ -42,14 +42,14 @@ async function latest(repo: string): Promise<Release | null> {
   }
 }
 
-export const RELEASE: Release = (await latest("archy47")) ?? {
+export const RELEASE: Release = (await latest("archelon-linux")) ?? {
   tag: `v${VERSION}`,
   version: VERSION,
   date: "2026-11-29T23:24:38Z",
   url: `${REPO}/releases/tag/v${VERSION}`,
 };
 // null until the first USB image is published.
-export const IMAGE: Release | null = await latest("archy47-iso");
+export const IMAGE: Release | null = await latest("archelon-iso");
 
 export const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

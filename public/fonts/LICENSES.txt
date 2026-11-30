@@ -1,4 +1,4 @@
-Web fonts on archy47.com, subset to Latin from the Nerd Fonts builds.
+Web fonts on archelon.sh, subset to Latin from the Nerd Fonts builds.
 pixel-display.woff: IBM 3270 (3270 Nerd Font Propo). pixel-body*.woff: Terminus (Terminess Nerd Font Propo).
 
 ===== 3270 Nerd Font =====

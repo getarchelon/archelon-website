@@ -9,7 +9,7 @@ interface Props {
   description?: string;
 }
 const {
-  title = "Archy47: the agentic Arch Linux",
+  title = "Archelon: the agentic Arch Linux",
   description = "Arch Linux built around AI agents. Your assistants live one key away, know where everything is, and change the system for you, with every root change behind a password prompt you approve.",
 } = Astro.props;
 ---
@@ -33,7 +33,7 @@ const {
     <script is:inline>
       document.documentElement.classList.add("js");
       try {
-        const a = localStorage.getItem("archy47-accent-v3");
+        const a = localStorage.getItem("archelon-accent-v3");
         if (a && /^#[0-9a-f]{6}$/i.test(a)) document.documentElement.style.setProperty("--accent", a);
       } catch {}
     </script>
