@@ -24,7 +24,14 @@ const agents = [
   { keys: ["Super", "C"], title: "The agent surface", body: "Claude Code, Codex, Grok or Antigravity, one key away, side by side over a dimmed desktop. It slides away when you open an app or go Home." },
   { keys: ["Super", "P"], title: "archpilot", body: "Ask for a change in plain words: “make the gaps smaller”, “install VS Code and theme it to match”. It does it, checks it works, and shows the diff." },
   { keys: ["Ctrl", "U"], title: "Undo anything", body: "Every archpilot turn snapshots your dotfiles, /etc and the package list. Roll it back from the app, or with archpilot undo from any terminal." },
-  { keys: ["pkexec"], title: "You approve root", body: "Agents work as you. Anything that needs root asks for your password in a dialog first, so nothing changes the system behind your back." },
+  { keys: ["Ctrl", "S"], title: "Sandboxed by default", body: "archpilot starts in a sandbox: your home folder only, no root, and your keys, tokens and browser profiles out of its sight. Give it system access when you want it to install things; root still asks for your password." },
+];
+
+const security = [
+  { keys: ["LUKS2"], title: "An encrypted disk", body: "The USB installer encrypts the disk unless you say no, so a lost laptop gives nothing away. One password at power-on, on the boot splash." },
+  { keys: ["ufw"], title: "A firewall, on", body: "Nothing comes in unless you allow it; everything goes out. Open a port with one command when you need to." },
+  { keys: ["ssh-keygen", "-Y"], title: "Signed updates", body: "Installs move only to releases signed by a key they already trust. A push to the repo, or a release signed by anyone else, changes nothing." },
+  { keys: ["btrfs"], title: "Roll back", body: "A snapshot before every package change and every fix. archelon-rollback puts the system back as it was, and leaves your home folder alone." },
 ];
 
 const ringPoints = [
@@ -73,6 +80,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         <a href="#ring">Super ring</a>
         <a href="#search">Search</a>
         <a href="#agents">Agents</a>
+        <a href="#security">Security</a>
         <a href="#themes">Themes</a>
         <a href="#install">Install</a>
       </nav>
@@ -150,6 +158,23 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       </div>
       <div class="cards">
         {agents.map((a) => (
+          <article class="panel card reveal">
+            <span class="keys">{a.keys.map((k) => <kbd>{k}</kbd>)}</span>
+            <h3>{a.title}</h3>
+            <p>{a.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section id="security" class="section wrap">
+      <div class="center reveal">
+        <p class="eyebrow">Security</p>
+        <h2>Safe by default.</h2>
+        <p class="lede">The protections you'd add yourself are already on, and the agents only get the access you give them.</p>
+      </div>
+      <div class="cards">
+        {security.map((a) => (
           <article class="panel card reveal">
             <span class="keys">{a.keys.map((k) => <kbd>{k}</kbd>)}</span>
             <h3>{a.title}</h3>
@@ -266,7 +291,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         <div class="reveal">
           <p class="eyebrow">Updates</p>
           <h2>Fixes come to you.</h2>
-          <p class="lede"><code>archelon-update</code>, or Software updates in Settings, pulls the newest Archelon, runs <code>pacman -Syu</code> and applies small numbered fixes, keeping your own edits.</p>
+          <p class="lede"><code>archelon-update</code>, or Software updates in Settings, takes the newest signed release, runs <code>pacman -Syu</code> and applies small numbered fixes, keeping your own edits.</p>
         </div>
         <div class="reveal">
           <pre class="panel term"><span class="p">$</span> archelon-update --dry-run  <span class="c"># what would change</span>
