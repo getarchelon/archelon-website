@@ -18,6 +18,8 @@ export const THEMES = [
   { id: "violet", name: "Violet", hex: "#a855f7" },
   { id: "rose", name: "Rose", hex: "#ec4899" },
   { id: "mono", name: "Mono", hex: "#94a3b8" },
+  { id: "grey", name: "Grey", hex: "#a3a3a3" },
+  { id: "white", name: "White", hex: "#f5f5f5" },
 ];
 
 // The current release, read from GitHub when the site is built (and again in the visitor's
