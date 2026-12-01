@@ -22,7 +22,7 @@ function pixelIn(el: HTMLElement) {
   c.width = Math.ceil(r.width * dpr); c.height = Math.ceil(r.height * dpr);
   const x = c.getContext("2d")!;
   x.scale(dpr, dpr);
-  const bg = css("--bg") || "#09090b", accent = css("--accent") || "#e11d48";
+  const bg = css("--bg") || "#09090b", accent = css("--accent") || "#0ea5e9";
   x.fillStyle = bg;
   x.fillRect(0, 0, r.width, r.height);
   el.appendChild(c);

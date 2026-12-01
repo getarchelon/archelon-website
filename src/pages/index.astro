@@ -10,8 +10,8 @@ import desktop from "../assets/shots/desktop.png";
 import windows from "../assets/shots/windows.png";
 import widgets from "../assets/shots/widgets.png";
 import themes from "../assets/shots/themes.png";
-import ring from "../assets/shots/ring.png";
-import ringSpaces from "../assets/shots/ring-spaces.png";
+import dock from "../assets/shots/dock.png";
+import herdr from "../assets/shots/herdr.png";
 import spotlightApps from "../assets/shots/spotlight-apps.png";
 import spotlightAnswer from "../assets/shots/spotlight-answer.png";
 
@@ -33,6 +33,7 @@ const agentPoints = [
   ["Your accounts", "Sign in to each with the account you already have. Nothing goes through Archelon."],
   ["They know the system", "Each agent is handed Archelon's guide: where every setting lives, how to change it, how to check the change worked."],
   ["Root asks you", "Anything that needs root stops at a password dialog. You approve it or it doesn't happen."],
+  ["Side by side", "Super + Shift + H opens herdr: several agents in one terminal, showing which are working, waiting or done."],
 ];
 
 const pluginPoints = [
@@ -48,10 +49,10 @@ const security = [
   { keys: ["btrfs"], title: "Roll back", body: "A snapshot before every package change and every fix. archelon-rollback puts the system back as it was, and leaves your home folder alone." },
 ];
 
-const ringPoints = [
-  ["Point, let go", "Six fundamentals around the pointer: search, your spaces, Home, a terminal, Files and quit."],
-  ["Your spaces", "Point at spaces and your workspaces fan out as circles, each showing what's on it."],
-  ["It knows", "Quit names the app you're in, and each space shows what's on it before you go there."],
+const dockPoints = [
+  ["Always on Home", "Your pinned apps, then whatever else is open, with a dot for each. Click to open or bring forward; click again for the next window."],
+  ["Out of the way", "On other workspaces it hides and never takes room from windows. Push the pointer to the bottom edge and it slides up."],
+  ["Nothing to set", "Right-click to keep an app or take it off. It starts with a browser, the terminal and Files."],
 ];
 
 const searchPoints = [
@@ -61,8 +62,9 @@ const searchPoints = [
 ];
 
 const keys = [
-  { k: ["Super"], d: "Hold: the Super ring" },
   { k: ["Super", "Space"], d: "Search everything" },
+  { k: ["Super", "← →"], d: "Walk the workspaces" },
+  { k: ["Super", "Shift", "H"], d: "herdr: agents side by side" },
   { k: ["Super", "1–9"], d: "The 1st to 9th workspace" },
   { k: ["Super", "D"], d: "Home, and back" },
   { k: ["Super", "Q"], d: "Quit the app" },
@@ -91,7 +93,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         <span>Archelon</span>
       </a>
       <nav aria-label="Sections">
-        <a href="#ring">Super ring</a>
+        <a href="#dock">Dock</a>
         <a href="#search">Search</a>
         <a href="#agents">Agents</a>
         <a href="#plugins">Plugins</a>
@@ -134,21 +136,20 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
       <Shot src={desktop} alt="The Archelon desktop: a flat bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
     </section>
 
-    <section id="ring" class="section wrap">
+    <section id="dock" class="section wrap">
       <div class="split">
         <div class="split-copy reveal">
-          <p class="eyebrow">The Super ring</p>
-          <h2>Hold Super.</h2>
-          <p class="lede">A ring opens right where your pointer is. Point at what you want and let go. No shortcuts to learn first.</p>
+          <p class="eyebrow">Archelon Dock</p>
+          <h2>Your apps, along the bottom.</h2>
+          <p class="lede">Up on Home, out of the way everywhere else. Super + ← and → walk the workspaces; Home is at the far left.</p>
           <ul class="points">
-            {ringPoints.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+            {dockPoints.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
           </ul>
         </div>
         <div class="split-art">
-          <Shot src={ring} alt="The Super ring open over the desktop: six slices around a small face" sizes="(max-width: 900px) 100vw, 640px" />
+          <Shot src={dock} alt="Archelon Dock on Home: a browser, the terminal and Files, with a dot under the open terminal" sizes="(max-width: 900px) 100vw, 640px" />
         </div>
       </div>
-      <Shot class="wide-shot" src={ringSpaces} alt="Pointing at spaces in the Super ring: the workspaces fan out around it as circles" caption="Point at spaces and your workspaces come out to meet you." />
     </section>
 
     <section id="search" class="section wrap">
@@ -208,6 +209,7 @@ Gaps are 4 px now, and VS Code follows the accent.
           </article>
         ))}
       </div>
+      <Shot class="wide-shot" src={herdr} alt="herdr in Ghostty: coding agents side by side, each marked working, waiting or done" caption="Super + Shift + H: herdr runs your agents side by side." />
     </section>
 
     <section id="plugins" class="section wrap">
@@ -304,7 +306,7 @@ every  = <span class="v">60</span></pre>
       <pre class="panel term reveal"><span class="p">$</span> archelon-theme ocean       <span class="c"># or any preset</span>
 <span class="p">$</span> archelon-theme '#3b82f6'   <span class="c"># any colour</span>
 <span class="p">$</span> archelon-theme wallpaper   <span class="c"># colours from your wallpaper</span></pre>
-      <Shot src={themes} alt="The same desktop in four themes: crimson, ember, violet and ocean" caption="40 wallpapers, each one a theme." />
+      <Shot src={themes} alt="The same desktop in four themes: ocean, ember, violet and crimson" caption="40 wallpapers, each one a theme." />
     </section>
 
     <section class="section wrap">

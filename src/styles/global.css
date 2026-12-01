@@ -3,7 +3,7 @@
    JetBrains Mono for keys and commands. Fonts are self-hosted (@fontsource). */
 
 :root {
-  --accent: #e11d48;
+  --accent: #0ea5e9;
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
   --accent-line: color-mix(in srgb, var(--accent) 45%, transparent);
   --bg: #09090b;

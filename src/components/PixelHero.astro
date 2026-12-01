@@ -38,7 +38,7 @@ for (const m of raw.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\
 
     let C = 6, T = 2, dpr = 1;              // css px per cell, cells per turtle pixel
     let cols = 0, rows = 0, img: ImageData, data: Uint8ClampedArray;
-    let accent: RGB = [225, 29, 72];
+    let accent: RGB = [14, 165, 233];
     const readAccent = () => {
       const m = /#([0-9a-f]{6})/i.exec(getComputedStyle(document.documentElement).getPropertyValue("--accent"));
       if (m) { const n = parseInt(m[1], 16); accent = [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }

@@ -7,14 +7,13 @@ export const USB_MAKER = `${ISO_REPO}/blob/main/usb-maker/README.md`;
 export const INSTALL_CMD = `curl -fsSL https://raw.githubusercontent.com/${ORG}/archelon-linux/main/get.sh | sh`;
 
 // The accent colours archelon-theme ships with (system/usr/local/bin/archelon-theme), the
-// stock one (crimson) first.
+// stock one (ocean) first.
 export const THEMES = [
+  { id: "ocean", name: "Ocean", hex: "#0ea5e9" },
   { id: "crimson", name: "Crimson", hex: "#e11d48" },
-  { id: "signature", name: "Signature", hex: "#ffb3b6" },
   { id: "ember", name: "Ember", hex: "#f97316" },
   { id: "amber", name: "Amber", hex: "#f59e0b" },
   { id: "forest", name: "Forest", hex: "#22c55e" },
-  { id: "ocean", name: "Ocean", hex: "#0ea5e9" },
   { id: "indigo", name: "Indigo", hex: "#6366f1" },
   { id: "violet", name: "Violet", hex: "#a855f7" },
   { id: "rose", name: "Rose", hex: "#ec4899" },
