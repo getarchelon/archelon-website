@@ -131,6 +131,20 @@ code {
   border-radius: var(--radius);
 }
 
+/* A soft light in the accent colour follows the pointer over a panel (index.astro sets
+   --mx and --my); without a pointer it never shows. */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--accent) 13%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.panel:hover::after { opacity: 1; }
+
 /* Screenshots, framed like a window, with a soft accent glow */
 .shot { position: relative; }
 .shot .frame {
