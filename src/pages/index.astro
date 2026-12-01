@@ -11,7 +11,6 @@ import windows from "../assets/shots/windows.png";
 import widgets from "../assets/shots/widgets.png";
 import themes from "../assets/shots/themes.png";
 import dock from "../assets/shots/dock.png";
-import herdr from "../assets/shots/herdr.png";
 import spotlightApps from "../assets/shots/spotlight-apps.png";
 import spotlightAnswer from "../assets/shots/spotlight-answer.png";
 
@@ -33,7 +32,6 @@ const agentPoints = [
   ["Your accounts", "Sign in to each with the account you already have. Nothing goes through Archelon."],
   ["They know the system", "Each agent is handed Archelon's guide: where every setting lives, how to change it, how to check the change worked."],
   ["Root asks you", "Anything that needs root stops at a password dialog. You approve it or it doesn't happen."],
-  ["Side by side", "Super + Shift + H opens herdr: several agents in one terminal, showing which are working, waiting or done."],
 ];
 
 const pluginPoints = [
@@ -64,7 +62,6 @@ const searchPoints = [
 const keys = [
   { k: ["Super", "Space"], d: "Search everything" },
   { k: ["Super", "← →"], d: "Walk the workspaces" },
-  { k: ["Super", "Shift", "H"], d: "herdr: agents side by side" },
   { k: ["Super", "1–9"], d: "The 1st to 9th workspace" },
   { k: ["Super", "D"], d: "Home, and back" },
   { k: ["Super", "Q"], d: "Quit the app" },
@@ -209,7 +206,6 @@ Gaps are 4 px now, and VS Code follows the accent.
           </article>
         ))}
       </div>
-      <Shot class="wide-shot" src={herdr} alt="herdr in Ghostty: coding agents side by side, each marked working, waiting or done" caption="Super + Shift + H: herdr runs your agents side by side." />
     </section>
 
     <section id="plugins" class="section wrap">
