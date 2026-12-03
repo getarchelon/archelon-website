@@ -11,6 +11,7 @@ import windows from "../assets/shots/windows.png";
 import widgets from "../assets/shots/widgets.png";
 import themes from "../assets/shots/themes.png";
 import dock from "../assets/shots/dock.png";
+import mission from "../assets/shots/mission-control.png";
 import spotlightApps from "../assets/shots/spotlight-apps.png";
 import spotlightAnswer from "../assets/shots/spotlight-answer.png";
 
@@ -53,6 +54,11 @@ const dockPoints = [
   ["Nothing to set", "Right-click to keep an app or take it off. It starts with a browser, the terminal and Files."],
 ];
 
+const missionPoints = [
+  ["Under your fingers", "Three fingers up and the windows lift and spread as far as you swipe. Let go and they settle open, or fall back. Three fingers down puts them back."],
+  ["Every workspace on top", "Small live pictures of each one, Home first. Click one to go there, or drag a window onto it to move it. Drop it on + for a new one."],
+  ["From the keys", "Super + Tab opens it. Arrows pick a window, Enter goes to it, 1–9 jump to a workspace, Esc closes it."],
+];
 const searchPoints = [
   ["Everything at once", "Apps, open windows, files, settings and Archelon's own actions, ranked as you type."],
   ["Answers, instantly", "Sums, units, currencies, colours and dates, right in the list. Enter copies."],
@@ -61,10 +67,10 @@ const searchPoints = [
 
 const keys = [
   { k: ["Super", "Space"], d: "Search everything" },
+  { k: ["Super", "Tab"], d: "Mission Control" },
   { k: ["Super", "← →"], d: "Walk the workspaces" },
   { k: ["Super", "1–9"], d: "The 1st to 9th workspace" },
   { k: ["Super", "D"], d: "Home, and back" },
-  { k: ["Super", "Q"], d: "Quit the app" },
   { k: ["Alt", "Shift", "4"], d: "Screenshot an area" },
 ];
 
@@ -90,6 +96,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         <span>Archelon</span>
       </a>
       <nav aria-label="Sections">
+        <a href="#mission">Mission Control</a>
         <a href="#dock">Dock</a>
         <a href="#search">Search</a>
         <a href="#agents">Agents</a>
@@ -130,7 +137,23 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
     </div>
 
     <section class="wrap hero-shot">
-      <Shot src={desktop} alt="The Archelon desktop: a flat bar on the top edge, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
+      <Shot src={desktop} alt="The Archelon desktop: floating islands along the top with the workspaces, the time and the icons, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
+    </section>
+
+    <section id="mission" class="section wrap">
+      <div class="split flip">
+        <div class="split-art">
+          <Shot src={mission} alt="Mission Control: three terminals laid out side by side over the blurred wallpaper, with Home, the workspaces and a + along the top" sizes="(max-width: 900px) 100vw, 700px" />
+        </div>
+        <div class="split-copy reveal">
+          <p class="eyebrow">Mission Control · Super + Tab</p>
+          <h2>Every window, at a glance.</h2>
+          <p class="lede">The wallpaper blurs and the windows on the workspace glide apart, side by side, with your workspaces along the top.</p>
+          <ul class="points">
+            {missionPoints.map(([t, d]) => <li><b>{t}</b><span>{d}</span></li>)}
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="dock" class="section wrap">
@@ -269,7 +292,7 @@ every  = <span class="v">60</span></pre>
       <div class="center reveal">
         <p class="eyebrow">Desktop</p>
         <h2>Quick, quiet and out of your way.</h2>
-        <p class="lede">Windows tile themselves and open to the right, so nothing shuffles. One accent colour, no clutter.</p>
+        <p class="lede">Each app opens on a workspace of its own, numbered on the bar. Windows tile themselves, or float with titlebars on Super + L. The time sits in the middle and grows into what's playing.</p>
       </div>
       <div class="gallery">
         <Shot src={windows} alt="Ghostty terminals tiled by Hyprland, running fastfetch and btop" caption="Hyprland tiling, with Ghostty" sizes="(max-width: 900px) 100vw, 760px" />
@@ -322,13 +345,13 @@ every  = <span class="v">60</span></pre>
       <div class="two">
         <div class="reveal">
           <p class="eyebrow">Hardware</p>
-          <h2>Any x86_64 PC. Laptops get their drivers.</h2>
-          <p class="lede">The installer reads the model from the firmware and picks a profile. Everything else gets the generic one, with drivers for Intel, AMD and NVIDIA graphics.</p>
+          <h2>Any x86_64 PC, the same desktop.</h2>
+          <p class="lede">No per-model tuning: every PC and laptop gets Arch's own drivers with their own settings, and Hyprland picks the GPUs itself, two of them included.</p>
         </div>
         <div class="hw reveal">
-          <div class="panel hw-row"><code>generic</code><span>Any PC or laptop</span><em>Intel · AMD · NVIDIA</em></div>
-          <div class="panel hw-row"><code>predator-triton-500se</code><span>Predator Triton 500 SE</span><em class="ok">Fans, thermals, Turbo key, hybrid GPU</em></div>
-          <p class="note">Adding a laptop is one folder in <code>hardware/</code>. <a href={`${REPO}#hardware`}>How to add one</a></p>
+          <div class="panel hw-row"><code>mesa</code><span>Intel and AMD graphics</span><em>Built in</em></div>
+          <div class="panel hw-row"><code>nvidia-open</code><span>NVIDIA RTX 20 / GTX 16 and newer</span><em class="ok">Picked by the installer</em></div>
+          <div class="panel hw-row"><code>nouveau</code><span>Older NVIDIA cards</span><em>Built in</em></div>
         </div>
       </div>
     </section>
@@ -368,7 +391,7 @@ every  = <span class="v">60</span></pre>
           <h3>On top of your install</h3>
           <p>About three minutes on a fresh Arch system with a sudo user. Anything it replaces is backed up first.</p>
           <CopyCommand command={INSTALL_CMD} />
-          <p class="small">Or clone it and run <code>./install.sh --dry-run</code> to see every step first. Options: <code>--gaming</code>, <code>--no-ai</code>, <code>--profile NAME</code>.</p>
+          <p class="small">Or clone it and run <code>./install.sh --dry-run</code> to see every step first. Options: <code>--gaming</code>, <code>--no-ai</code>.</p>
         </article>
       </div>
     </section>
