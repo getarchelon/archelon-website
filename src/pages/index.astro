@@ -101,9 +101,9 @@ const keys = [
 
 const included = [
   ["Hyprland + Archelon Shell", "Tiling, the bar, search, notifications, lock screen, desktop widgets"],
-  ["Ghostty", "The terminal, themed to match"],
+  ["foot", "The terminal, themed to match, with zsh"],
   ["Google Chrome", "The default browser (Firefox where Chrome can't go)"],
-  ["COSMIC Files + Geary", "A fast file manager with thumbnails, and email"],
+  ["Files + Geary", "Archelon's own file manager, and email"],
   ["Capture", "Screenshots and screen recording, straight to the clipboard"],
   ["Essentials", "PipeWire, Bluetooth, NetworkManager, power profiles, zram, GitHub CLI"],
   ["--gaming", "Steam, gamemode and MangoHud, if you want them"],
@@ -151,7 +151,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
     </div>
 
     <section class="wrap hero-shot">
-      <Shot src={desktop} alt="The Archelon desktop: floating islands along the top with the workspaces, the time and the icons, and clock, weather, calendar and agent-limit widgets over the wallpaper" widths={[640, 1100, 1600, 2200]} eager />
+      <Shot src={desktop} alt="The Archelon desktop: floating islands along the top with the workspaces, the time and the icons, and clock, weather, calendar and agent-limit widgets over the wallpaper, and the Dock at the bottom" widths={[640, 1100, 1600, 2200]} eager />
     </section>
 
     <section id="mission" class="section wrap">
@@ -213,7 +213,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
         </div>
         <div class="split-art reveal">
           <div class="window" aria-label="An illustration of an agent changing the desktop from a terminal">
-            <div class="window-bar"><i></i><i></i><i></i><span>ghostty · claude</span></div>
+            <div class="window-bar"><i></i><i></i><i></i><span>foot · claude</span></div>
             <pre class="window-body"><span class="q">&gt;</span> make the gaps smaller and theme VS Code to match
 
 <span class="s">●</span> Read  <span class="f">/usr/share/archelon/AGENTS.md</span>
@@ -339,7 +339,7 @@ every  = <span class="v">60</span></pre>
         <p class="lede">Each app opens on a workspace of its own, numbered on the bar. Windows tile themselves, or float with titlebars on Super + L. The time sits in the middle and grows into what's playing.</p>
       </div>
       <div class="gallery">
-        <Shot src={windows} alt="Ghostty terminals tiled by Hyprland, running fastfetch and btop" caption="Hyprland tiling, with Ghostty" sizes="(max-width: 900px) 100vw, 760px" />
+        <Shot src={windows} alt="Three foot terminals tiled by Hyprland, running fastfetch, btop and ls" caption="Hyprland tiling, with foot" sizes="(max-width: 900px) 100vw, 760px" />
         <div class="side">
           <Shot class="tall" src={widgets} alt="Desktop widgets: clock, weather, calendar and agent limits" caption="Widgets on Home" widths={[360, 720]} sizes="360px" />
           <div class="panel keylist reveal">
