@@ -1,5 +1,6 @@
 ---
-// The Archelon pixel logo (a sea turtle), one <rect> per pixel (from branding/logo/logo.svg). Hover and the
+// The Archelon pixel logo (a sea turtle swimming, side on), one <rect> per pixel (from
+// src/assets/logo.svg; size is the width). Hover and the
 // pixels scatter and snap back; click and they burst. Each pixel gets a fixed scatter
 // direction and delay (seeded, so every build is the same).
 import raw from "../assets/logo.svg?raw";
@@ -17,9 +18,15 @@ for (const m of raw.matchAll(/<rect x="(\d+)" y="(\d+)" width="(\d+)" height="(\
   for (let i = 0; i < +w; i++) pixels.push({ x: +x + i, y: +y, w: 1, h: +h, tone: TONE[fill] ?? "w" });
 }
 
+// The grid's size from the SVG's viewBox; room around it for the pixels to scatter into
+// only when it's interactive.
+const [, , W, H] = (/viewBox="([^"]+)"/.exec(raw)?.[1] ?? "0 0 22 10").split(/\s+/).map(Number);
+const pad = interactive ? 6 : 0;
+const box = `${-pad} ${-pad} ${W + 2 * pad} ${H + 2 * pad}`;
+
 let seed = 47;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-const cx = 10.5, cy = 9.5;
+const cx = W / 2, cy = H / 2;
 const items = pixels.map((p) => {
   const ang = Math.atan2(p.y - cy, p.x - cx) + (rand() - 0.5) * 1.2;
   const dist = 3 + rand() * 7;
@@ -29,9 +36,9 @@ const items = pixels.map((p) => {
 
 <svg
   class:list={["pixel-logo", cls, { interactive }]}
-  viewBox="-6 -6 33 31"
+  viewBox={box}
   width={size}
-  height={Math.round(size * 31 / 33)}
+  height={Math.round((size * (H + 2 * pad)) / (W + 2 * pad))}
   shape-rendering="crispEdges"
   role="img"
   aria-label="Archelon logo"

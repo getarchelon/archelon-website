@@ -117,7 +117,7 @@ const imageText = IMAGE ? `USB image ${IMAGE.tag}` : "USB image: every build is 
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/" aria-label="Archelon home">
-        <PixelLogo size={24} interactive={false} />
+        <PixelLogo size={36} interactive={false} />
         <span>Archelon</span>
       </a>
       <a class="btn small" href={REPO}><Fragment set:html={icon.github} />GitHub</a>
@@ -456,7 +456,7 @@ every  = <span class="v">60</span></pre>
     </section>
 
     <section class="wrap closing center reveal">
-      <PixelLogo size={56} interactive={false} />
+      <PixelLogo size={88} interactive={false} />
       <h2>Make it yours.</h2>
       <div class="cta">
         <a class="btn primary" href="#install"><Fragment set:html={icon.download} />Get Archelon</a>
@@ -468,7 +468,7 @@ every  = <span class="v">60</span></pre>
   <footer class="foot wrap">
     <div class="foot-row">
       <div class="foot-brand">
-        <PixelLogo size={18} interactive={false} />
+        <PixelLogo size={28} interactive={false} />
         <span>Archelon</span>
         <a class="faint ver" data-v="tag" href={RELEASE.url}>v{RELEASE.version}</a>
       </div>
@@ -544,7 +544,7 @@ every  = <span class="v">60</span></pre>
      the swells at the bottom; the desktop picture rises out of the sea. */
   .stage { position: relative; margin-top: -64px; padding-top: 64px; isolation: isolate; }
   .stage > .hero { position: relative; z-index: 1; padding-bottom: 250px; }
-  .turtle-slot { height: clamp(196px, 20vw, 240px); width: 100%; margin-bottom: 18px; pointer-events: none; }
+  .turtle-slot { height: clamp(120px, 12vw, 150px); width: 100%; margin-bottom: 18px; pointer-events: none; }
 
   .top { position: sticky; isolation: isolate; top: 0; z-index: 50; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--line); }
   .top-in { display: flex; align-items: center; gap: 28px; height: 64px; }
