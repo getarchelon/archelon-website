@@ -71,6 +71,8 @@ const security = [
   { keys: ["ufw"], title: "A firewall, on", body: "Nothing comes in unless you allow it; everything goes out. Open a port with one command when you need to." },
   { keys: ["ssh-keygen", "-Y"], title: "Signed updates", body: "Installs move only to releases signed by a key they already trust. A push to the repo, or a release signed by anyone else, changes nothing." },
   { keys: ["btrfs"], title: "Roll back", body: "A snapshot before every package change and every fix. archelon-rollback puts the system back as it was, and leaves your home folder alone." },
+  { keys: ["MAC"], title: "Private on Wi-Fi", body: "Each network sees its own made-up hardware address, the same every time you join, and IPv6 goes out from temporary ones. Cafés and airports can't follow you between them." },
+  { keys: ["archelon-security"], title: "One security check", body: "Encryption, Secure Boot, firewall, AppArmor, the screen lock and updates, in one list in Settings, with what to do about anything that isn't right." },
 ];
 
 const dockPoints = [
